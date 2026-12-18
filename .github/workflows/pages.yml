@@ -1,0 +1,35 @@
+# Publica o app (index.html, app.js...) no GitHub Pages a cada mudança na branch main.
+name: Publicar app no GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["worker/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Separar os arquivos do app
+        run: |
+          mkdir site
+          cp index.html app.js tracker.js style.css config.js manifest.webmanifest icon.svg icon-180.png icon-512.png site/
+          if [ -n "${{ vars.WORKER_URL }}" ]; then
+            sed -i "s#server: \"\"#server: \"${{ vars.WORKER_URL }}\"#" site/config.js
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

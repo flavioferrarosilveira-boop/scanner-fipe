@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scanner FIPE</title>
+<meta name="description" content="Aponte a câmera para os carros e veja modelo e valor FIPE ao vivo.">
+<meta name="theme-color" content="#1240e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scanner FIPE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline muted autoplay></video>
+  <canvas id="overlay"></canvas>
+</div>
+
+<header id="top">
+  <span class="logo">Scanner FIPE</span>
+  <span id="badge">Câmera desligada</span>
+  <button id="gear" class="icon" aria-label="Configurações">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<section id="intro">
+  <svg viewBox="0 0 220 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 62v-14l18-6 26-22h74l34 22 36 8c6 2 8 6 8 12v10"/><path d="M58 42h104M106 20v22"/><circle cx="54" cy="66" r="13"/><circle cx="168" cy="66" r="13"/><path d="M67 66h88M14 66h27M181 66h25"/></svg>
+  <h1>Aponte para os carros</h1>
+  <p>Cada carro na tela ganha uma caixa. Em poucos segundos aparecem o modelo e o valor FIPE em cima dele. Toque num carro para ver os detalhes.</p>
+  <button id="start" class="primary">Ligar câmera</button>
+  <p id="introMsg" class="msg" role="status"></p>
+</section>
+
+<div id="strip" class="hidden" aria-label="Carros identificados"></div>
+
+<dialog id="sheet">
+  <form method="dialog" class="sheet-head"><span id="sTitle"></span><button class="icon" aria-label="Fechar">✕</button></form>
+  <div id="sBody"></div>
+</dialog>
+
+<dialog id="settings">
+  <form id="setForm" method="dialog">
+    <h2>Configurações</h2>
+    <label>Endereço do servidor
+      <input id="server" type="url" inputmode="url" autocomplete="off" placeholder="https://scanner-fipe.seu-nome.workers.dev">
+    </label>
+    <label>Senha do app
+      <input id="token" type="password" autocomplete="off" placeholder="o APP_TOKEN que você criou">
+    </label>
+    <label class="check"><input id="hq" type="checkbox"> Detector mais preciso (mais lento)</label>
+    <p class="msg" id="setMsg" role="status"></p>
+    <div class="row">
+      <button type="button" id="test" class="ghost">Testar conexão</button>
+      <button type="submit" id="save" class="primary">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="tracker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

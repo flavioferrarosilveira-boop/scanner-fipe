@@ -1,0 +1,8 @@
+name = "scanner-fipe"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Troque pelo endereço do seu GitHub Pages (sem barra no final). "*" aceita qualquer site.
+ALLOWED_ORIGIN = "*"
