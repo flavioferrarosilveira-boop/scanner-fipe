@@ -81,11 +81,13 @@ async function main() {
       // Entre as versões mais parecidas com os termos, usa a que cobre mais anos recentes
       // (uma versão que durou pouco daria uma faixa FIPE curta demais).
       let versao = null, anos = [];
-      const melhores = cands.filter((c) => c.pontos >= cands[0].pontos - 10).slice(0, 4);
+      const melhores = cands.filter((c) => c.pontos >= cands[0].pontos - 20).slice(0, 4);
       for (const c of melhores.length > 1 ? melhores : cands.slice(0, 5)) {
         const ys = await get(`/brands/${marca.code}/models/${c.code}/years`);
         const recentes = ys.filter((y) => { const a = parseInt(y.code); return a === 32000 || a >= anoAtual - ANOS; });
-        if (recentes.length > anos.length) { versao = c; anos = recentes; }
+        // Prefere quem ainda é vendido (tem valor de 0 km), depois quem cobre mais anos.
+        const nota = (l) => l.length + (l.some((y) => parseInt(y.code) === 32000) ? 20 : 0);
+        if (nota(recentes) > nota(anos)) { versao = c; anos = recentes; }
         if (melhores.length <= 1 && recentes.length) break;
       }
       if (!versao) throw new Error("nenhuma versão com anos recentes");
