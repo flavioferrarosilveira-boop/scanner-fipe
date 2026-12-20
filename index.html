@@ -39,6 +39,8 @@
   <p id="introMsg" class="msg" role="status"></p>
 </section>
 
+<button id="notice" class="hidden" type="button">Nenhum modelo de carros carregado: o app só encontra e conta os carros. Para saber o modelo e o preço, treine no Teachable Machine e cole o link aqui.</button>
+
 <div id="strip" class="hidden" aria-label="Carros identificados"></div>
 
 <dialog id="sheet">
@@ -61,7 +63,9 @@
       <input id="token" type="password" autocomplete="off" placeholder="o APP_TOKEN que você criou">
     </label>
     </details>
-    <label class="check"><input id="hq" type="checkbox"> Detector mais preciso (mais lento)</label>
+    <label class="check"><input id="fast" type="checkbox"> Detector rápido (para celulares antigos, menos preciso)</label>
+    <details><summary>Diagnóstico</summary><pre id="diag"></pre>
+      <button type="button" id="copyDiag" class="ghost">Copiar diagnóstico</button></details>
     <p class="msg" id="setMsg" role="status"></p>
     <div class="row">
       <button type="button" id="test" class="ghost">Testar</button>

@@ -9,7 +9,7 @@
   const VEHICLES = new Set(["car", "truck"]);
   const MAX_PARALLEL = 3;      // consultas ao servidor ao mesmo tempo
   const MIN_HITS = 4;          // quadros seguidos antes de identificar (evita falsos positivos)
-  const MIN_WIDTH = 0.16;      // largura mínima do carro, em fração do quadro
+  const MIN_WIDTH = 0.12;      // largura mínima do carro, em fração do quadro
   const RETRY_MS = 4000;       // tenta de novo um carro pouco confiável depois desse tempo, se ficar maior
 
   const store = {
@@ -19,13 +19,16 @@
   const settings = () => ({
     server: (store.get("sf.server", CFG.server || "") || "").replace(/\/+$/, ""),
     token: store.get("sf.token", ""),
-    hq: store.get("sf.hq", "0") === "1",
+    fast: store.get("sf.fast", "0") === "1",
     modelo: (store.get("sf.modelo", CFG.modelo || "") || "").trim(),
   });
   const LOCAL_EVERY_MS = 350;  // intervalo entre leituras do mesmo carro no modo sem API
   const NAO_TREINADO = 8;      // leituras sem resultado firme antes de dizer "modelo não treinado"
 
   let model = null, tracker = new Tracker(), running = false, inflight = 0;
+  // Diagnóstico: o que o app está fazendo, para mostrar nas configurações.
+  const diag = { frames: 0, t0: 0, fps: 0, agora: 0, vistos: new Set(), erros: 0, ultimoErro: "", backend: "" };
+  const detectorBase = () => (settings().fast ? "lite_mobilenet_v2" : "mobilenet_v2");
   const results = new Map();   // id do carro -> { carro, fipe, crop, box }
   const recent = [];           // carros que sumiram há pouco, para reaproveitar o resultado se voltarem
 
@@ -57,14 +60,16 @@
       await video.play();
       msg.textContent = "Carregando o detector de carros…";
       await tf.ready();
-      model = await cocoSsd.load({ base: settings().hq ? "mobilenet_v2" : "lite_mobilenet_v2" });
+      model = await cocoSsd.load({ base: detectorBase() });
+      diag.backend = tf.getBackend();
       msg.textContent = "Carregando o reconhecedor de modelos…";
       await setupLocal();
       $("intro").classList.add("hidden");
       $("badge").textContent = liveText();
       $("badge").classList.add("live");
       running = true;
-      if (!LocalId.ready && !settings().server) openSettings();
+      updateNotice();
+      diag.t0 = performance.now();
       loop();
     } catch (e) {
       msg.textContent = e && e.name === "NotAllowedError"
@@ -109,15 +114,29 @@
 
   async function loop() {
     if (!running) return;
-    if (video.readyState >= 2) {
-      const preds = await model.detect(video, 12, 0.5);
-      const dets = preds.filter((p) => VEHICLES.has(p.class));
-      const gone = tracker.update(dets);
-      for (const t of gone) if (t.state === "done") recent.push({ box: t.box, id: t.id, at: performance.now() });
-      while (recent.length && performance.now() - recent[0].at > 3000) recent.shift();
-      for (const t of tracker.tracks) consider(t);
-      if (LocalId.ready) localPass();
-      draw();
+    if (video.readyState >= 2 && video.videoWidth) {
+      try {
+        const preds = await model.detect(video, 20, 0.4);
+        const dets = preds.filter((p) => VEHICLES.has(p.class));
+        const gone = tracker.update(dets);
+        for (const t of gone) if (t.state === "done") recent.push({ box: t.box, id: t.id, at: performance.now() });
+        while (recent.length && performance.now() - recent[0].at > 3000) recent.shift();
+        for (const t of tracker.tracks) { consider(t); if (t.hits >= MIN_HITS) diag.vistos.add(t.id); }
+        if (LocalId.ready) localPass();
+        draw();
+        diag.frames++; diag.erros = 0;
+        diag.agora = tracker.visible().length;
+        const dt = (performance.now() - diag.t0) / 1000;
+        if (dt > 2) { diag.fps = diag.frames / dt; diag.frames = 0; diag.t0 = performance.now(); }
+        if (!toast.h) $("badge").textContent = liveText();
+      } catch (e) {
+        // Um erro num quadro não pode parar o app. Se repetir, troca para o modo compatível (mais lento).
+        diag.erros++; diag.ultimoErro = String((e && e.message) || e);
+        if (diag.erros === 5 && tf.getBackend() !== "cpu") {
+          await tf.setBackend("cpu"); diag.backend = "cpu";
+          toast("Modo compatível ligado");
+        }
+      }
     }
     requestAnimationFrame(loop);
   }
@@ -398,25 +417,43 @@
   }
 
   // ---------- configurações ----------
+  function diagText() {
+    return [
+      `Câmera: ${video.videoWidth || 0} x ${video.videoHeight || 0}`,
+      `Detector: ${model ? detectorBase() : "não carregado"} (${diag.backend || "?"})`,
+      `Quadros por segundo: ${diag.fps.toFixed(1)}`,
+      `Carros na tela: ${diag.agora} · vistos: ${diag.vistos.size}`,
+      `Modelo de carros: ${LocalId.ready ? LocalId.labels.length + " classes" : "nenhum (só detecta e conta)"}`,
+      `Tabela FIPE: ${Object.keys(LocalId.prices.carros || {}).length} modelos`,
+      `Último erro: ${diag.ultimoErro || "nenhum"}`,
+    ].join("\n");
+  }
+
   function openSettings() {
     const s = settings();
-    $("server").value = s.server; $("token").value = s.token; $("hq").checked = s.hq; $("modelo").value = s.modelo;
+    $("diag").textContent = diagText();
+    $("server").value = s.server; $("token").value = s.token; $("fast").checked = s.fast; $("modelo").value = s.modelo;
     $("setMsg").textContent = ""; $("setMsg").className = "msg";
     $("settings").showModal();
   }
   $("gear").addEventListener("click", openSettings);
+  $("copyDiag").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(diagText()); $("setMsg").className = "msg ok"; $("setMsg").textContent = "Diagnóstico copiado."; }
+    catch { $("setMsg").textContent = "Selecione o texto acima e copie."; }
+  });
   $("setForm").addEventListener("submit", () => {
-    const hqChanged = $("hq").checked !== settings().hq;
+    const fastChanged = $("fast").checked !== settings().fast;
     store.set("sf.server", $("server").value.trim());
     store.set("sf.token", $("token").value);
-    store.set("sf.hq", $("hq").checked ? "1" : "0");
+    store.set("sf.fast", $("fast").checked ? "1" : "0");
     const modeloChanged = $("modelo").value.trim() !== settings().modelo;
     store.set("sf.modelo", $("modelo").value.trim());
     if (modeloChanged && running) {
       results.clear(); tracker = new Tracker();
-      setupLocal().then(() => toast(LocalId.ready ? "Modelo carregado" : "Modelo não carregado"));
+      setupLocal().then(() => { toast(LocalId.ready ? "Modelo carregado" : "Modelo não carregado"); updateNotice(); });
     }
-    if (hqChanged && running) cocoSsd.load({ base: $("hq").checked ? "mobilenet_v2" : "lite_mobilenet_v2" }).then((m) => (model = m));
+    if (fastChanged && running) cocoSsd.load({ base: detectorBase() }).then((m) => (model = m));
+    setTimeout(updateNotice, 0);
   });
   $("test").addEventListener("click", async () => {
     const m = $("setMsg"), out = [];
@@ -443,14 +480,23 @@
     m.className = "msg " + (ok ? "ok" : "err"); m.textContent = out.join(" ");
   });
 
-  const liveText = () => (LocalId.ready ? "Ao vivo · sem API" : "Ao vivo");
+  const liveText = () => {
+    const n = diag.agora, v = diag.vistos.size;
+    return `${n} ${n === 1 ? "carro" : "carros"} na tela · ${v} ${v === 1 ? "visto" : "vistos"}`;
+  };
+  function updateNotice() {
+    const semModelo = !LocalId.ready && !settings().server;
+    $("notice").classList.toggle("hidden", !semModelo || !running);
+  }
+  $("notice").addEventListener("click", openSettings);
   function toast(t) {
     $("badge").textContent = t.length > 40 ? t.slice(0, 40) + "…" : t;
     clearTimeout(toast.h);
-    toast.h = setTimeout(() => { $("badge").textContent = liveText(); }, 4000);
+    toast.h = setTimeout(() => { toast.h = 0; $("badge").textContent = liveText(); }, 4000);
   }
 
-  if (location.hash === "#debug") window.__sf = { get tracker() { return tracker; }, get inflight() { return inflight; }, results };
+  if (location.hash === "#debug") window.__sf = { get tracker() { return tracker; }, get inflight() { return inflight; }, results, diag };
   $("start").addEventListener("click", start);
   document.addEventListener("visibilitychange", () => { if (!document.hidden && running && video.paused) video.play().catch(() => {}); });
 })();
+

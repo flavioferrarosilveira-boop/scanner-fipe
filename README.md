@@ -21,8 +21,8 @@ câmera → detector de carros → recorte → seu modelo do Teachable Machine �
 ```
 
 ### 1. Ligar o site
-No repositório: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-Depois, na aba **Actions**, rode **Publicar app no GitHub Pages** (*Run workflow*).
+No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root) → Save**.
+Em um ou dois minutos o site está no ar, e toda mudança na branch `main` (inclusive a tabela FIPE mensal) é publicada sozinha.
 O app fica em `https://SEU-USUARIO.github.io/scanner-fipe/`.
 
 ### 2. Juntar as fotos
@@ -41,6 +41,8 @@ Junte também uma classe **Outro** com umas 100 fotos de carros que **não** est
 5. Toque em **Export Model → Tensorflow.js → Upload (shareable link) → Upload my model** e copie o link (algo como `https://teachablemachine.withgoogle.com/models/AbC123xyz/`).
 
 ### 4. Usar no iPhone
+Sem modelo treinado, o app já **encontra e conta** os carros (o contador fica no topo), mas não sabe o modelo nem o preço. Para isso, faça os passos 2 e 3.
+
 1. Abra o app no **Safari** e toque em **Compartilhar → Adicionar à Tela de Início**.
 2. Toque em **Ligar câmera** e permita a câmera.
 3. Na engrenagem, cole o link do modelo em **Link do modelo**, toque em **Testar** e **Salvar**.
@@ -97,10 +99,10 @@ No repositório: **Settings → Secrets and variables → Actions → New reposi
 | `APP_TOKEN` | uma senha que você inventa (ex.: `fusca-azul-1974`). O app pede essa senha, assim só você usa o servidor. |
 
 #### 3. Ligar o GitHub Pages
-**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Se ainda não ligou: **Settings → Pages → Deploy from a branch → main / (root)**.
 
 #### 4. Publicar
-Na aba **Actions**, rode **Publicar servidor no Cloudflare** e depois **Publicar app no GitHub Pages** (botão *Run workflow*).
+Na aba **Actions**, rode **Publicar servidor no Cloudflare** (botão *Run workflow*).
 Depois disso, toda mudança enviada para a branch `main` publica sozinha.
 
 O endereço do servidor aparece no log do primeiro workflow, algo como `https://scanner-fipe.SEU-NOME.workers.dev`.
@@ -122,6 +124,11 @@ Opcional: salve esse endereço como **variável** `WORKER_URL` (mesma tela dos s
 ### Custos e limites
 - Cada carro novo na tela gera **uma** consulta ao Claude (modelo Claude Opus 5.5). O mesmo carro não é consultado de novo enquanto aparece.
 - A API FIPE da Parallelum é gratuita, com limite diário de consultas. Se precisar de mais, crie um token gratuito seguindo a documentação da API (https://deividfortuna.github.io/fipe/v2/) e adicione no Cloudflare: *Workers & Pages → scanner-fipe → Settings → Variables and Secrets → Add*, nome `FIPE_TOKEN`, tipo *Secret*. O servidor guarda as respostas da FIPE em cache para economizar consultas.
+
+## Se não aparecer nenhuma caixa
+Na engrenagem, abra **Diagnóstico**. Ele mostra o tamanho da câmera, o detector, quantos quadros por segundo estão sendo analisados e o último erro. Toque em **Copiar diagnóstico** e mande para quem estiver ajudando.
+- Carros muito longe ou muito pequenos na tela não são detectados: aproxime.
+- Em iPhones antigos, ligue **Detector rápido**.
 
 ## Estrutura
 ```

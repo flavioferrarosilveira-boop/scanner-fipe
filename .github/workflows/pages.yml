@@ -1,13 +1,9 @@
 # Publica o app (index.html, app.js...) no GitHub Pages a cada mudança na branch main.
 name: Publicar app no GitHub Pages
+# O site é publicado pelo próprio GitHub Pages a partir da branch main (Settings > Pages >
+# Deploy from a branch). Esta ação fica só como alternativa manual, para quem escolher
+# "Source: GitHub Actions".
 on:
-  push:
-    branches: [main]
-    paths-ignore: ["worker/**"]
-  # Publica de novo quando a tabela FIPE é atualizada.
-  workflow_run:
-    workflows: ["Atualizar tabela FIPE"]
-    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
