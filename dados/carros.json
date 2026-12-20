@@ -1,0 +1,320 @@
+{
+ "_leia": "Cada nome aqui precisa ser IGUAL ao nome da classe no Teachable Machine. 'marca' é como aparece na FIPE. 'modelo' é o nome do modelo; 'termos' escolhem a versão de referência (a mais comum); 'excluir' tira modelos parecidos. Depois de mudar, rode a ação 'Atualizar tabela FIPE' no GitHub.",
+ "carros": {
+  "Chevrolet Onix": {
+   "marca": "GM - Chevrolet",
+   "modelo": "Onix Hatch",
+   "termos": [
+    "LT",
+    "1.0",
+    "TB",
+    "Aut."
+   ]
+  },
+  "Chevrolet Onix Plus": {
+   "marca": "GM - Chevrolet",
+   "modelo": "Onix Sedan Plus",
+   "termos": [
+    "1.0",
+    "TB",
+    "Flex",
+    "Aut."
+   ]
+  },
+  "Chevrolet Tracker": {
+   "marca": "GM - Chevrolet",
+   "modelo": "Tracker",
+   "termos": [
+    "LT",
+    "1.0",
+    "Turbo",
+    "Aut."
+   ]
+  },
+  "Chevrolet S10": {
+   "marca": "GM - Chevrolet",
+   "modelo": "S10 Pick-Up",
+   "termos": [
+    "LTZ",
+    "2.8",
+    "TDI",
+    "4x4",
+    "CD"
+   ]
+  },
+  "Chevrolet Spin": {
+   "marca": "GM - Chevrolet",
+   "modelo": "Spin",
+   "termos": [
+    "LT",
+    "1.8",
+    "Aut."
+   ]
+  },
+  "Fiat Strada": {
+   "marca": "Fiat",
+   "modelo": "Strada",
+   "termos": [
+    "Freedom",
+    "1.3",
+    "Flex",
+    "CD"
+   ]
+  },
+  "Fiat Argo": {
+   "marca": "Fiat",
+   "modelo": "Argo",
+   "termos": [
+    "Drive",
+    "1.0",
+    "Flex"
+   ]
+  },
+  "Fiat Mobi": {
+   "marca": "Fiat",
+   "modelo": "Mobi",
+   "termos": [
+    "Like",
+    "1.0",
+    "Flex"
+   ]
+  },
+  "Fiat Cronos": {
+   "marca": "Fiat",
+   "modelo": "Cronos",
+   "termos": [
+    "Drive",
+    "1.3",
+    "Flex"
+   ]
+  },
+  "Fiat Pulse": {
+   "marca": "Fiat",
+   "modelo": "Pulse",
+   "termos": [
+    "Drive",
+    "1.3",
+    "Flex"
+   ]
+  },
+  "Fiat Fastback": {
+   "marca": "Fiat",
+   "modelo": "Fastback",
+   "termos": [
+    "Audace",
+    "1.0",
+    "Turbo"
+   ]
+  },
+  "Fiat Toro": {
+   "marca": "Fiat",
+   "modelo": "Toro",
+   "termos": [
+    "Freedom",
+    "1.3",
+    "Turbo",
+    "Flex",
+    "Aut."
+   ]
+  },
+  "Volkswagen Polo": {
+   "marca": "VW - VolksWagen",
+   "modelo": "Polo",
+   "termos": [
+    "1.0",
+    "Flex",
+    "12V",
+    "5p"
+   ],
+   "excluir": [
+    "GTS",
+    "Track",
+    "Sedan"
+   ]
+  },
+  "Volkswagen Virtus": {
+   "marca": "VW - VolksWagen",
+   "modelo": "Virtus",
+   "termos": [
+    "Comfortline",
+    "1.0",
+    "TSI",
+    "Aut."
+   ]
+  },
+  "Volkswagen T-Cross": {
+   "marca": "VW - VolksWagen",
+   "modelo": "T-Cross",
+   "termos": [
+    "Comfortline",
+    "1.0",
+    "TSI",
+    "Aut."
+   ]
+  },
+  "Volkswagen Nivus": {
+   "marca": "VW - VolksWagen",
+   "modelo": "Nivus",
+   "termos": [
+    "Comfortline",
+    "1.0",
+    "TSI",
+    "Aut."
+   ]
+  },
+  "Volkswagen Saveiro": {
+   "marca": "VW - VolksWagen",
+   "modelo": "Saveiro",
+   "termos": [
+    "Robust",
+    "1.6",
+    "CS"
+   ]
+  },
+  "Hyundai HB20": {
+   "marca": "Hyundai",
+   "modelo": "HB20",
+   "termos": [
+    "Comfort",
+    "1.0",
+    "Flex"
+   ],
+   "excluir": [
+    "HB20S",
+    "HB20X"
+   ]
+  },
+  "Hyundai Creta": {
+   "marca": "Hyundai",
+   "modelo": "Creta",
+   "termos": [
+    "Comfort",
+    "1.0",
+    "TGDI",
+    "Aut."
+   ]
+  },
+  "Renault Kwid": {
+   "marca": "Renault",
+   "modelo": "Kwid",
+   "termos": [
+    "Zen",
+    "1.0",
+    "Flex"
+   ],
+   "excluir": [
+    "E-Tech"
+   ]
+  },
+  "Renault Duster": {
+   "marca": "Renault",
+   "modelo": "Duster",
+   "termos": [
+    "Intense",
+    "1.6",
+    "Aut."
+   ],
+   "excluir": [
+    "Oroch"
+   ]
+  },
+  "Toyota Corolla": {
+   "marca": "Toyota",
+   "modelo": "Corolla",
+   "termos": [
+    "XEi",
+    "2.0",
+    "Flex",
+    "Aut."
+   ],
+   "excluir": [
+    "Cross"
+   ]
+  },
+  "Toyota Corolla Cross": {
+   "marca": "Toyota",
+   "modelo": "Corolla Cross",
+   "termos": [
+    "XRE",
+    "2.0",
+    "Flex",
+    "Aut."
+   ]
+  },
+  "Toyota Hilux": {
+   "marca": "Toyota",
+   "modelo": "Hilux",
+   "termos": [
+    "CD",
+    "SRV",
+    "4x4",
+    "2.8",
+    "Diesel",
+    "Aut."
+   ],
+   "excluir": [
+    "SW4"
+   ]
+  },
+  "Toyota Yaris": {
+   "marca": "Toyota",
+   "modelo": "Yaris",
+   "termos": [
+    "XL",
+    "1.5",
+    "Flex",
+    "Aut."
+   ],
+   "excluir": [
+    "Cross"
+   ]
+  },
+  "Jeep Renegade": {
+   "marca": "Jeep",
+   "modelo": "Renegade",
+   "termos": [
+    "Longitude",
+    "1.3",
+    "T270",
+    "Aut."
+   ]
+  },
+  "Jeep Compass": {
+   "marca": "Jeep",
+   "modelo": "Compass",
+   "termos": [
+    "Longitude",
+    "1.3",
+    "T270",
+    "Aut."
+   ]
+  },
+  "Nissan Kicks": {
+   "marca": "Nissan",
+   "modelo": "Kicks",
+   "termos": [
+    "SV",
+    "1.6",
+    "Flex",
+    "Aut."
+   ]
+  },
+  "Honda HR-V": {
+   "marca": "Honda",
+   "modelo": "HR-V",
+   "termos": [
+    "EX",
+    "1.5",
+    "Flex",
+    "Aut."
+   ]
+  },
+  "BYD Dolphin Mini": {
+   "marca": "BYD",
+   "modelo": "Dolphin Mini",
+   "termos": [
+    "GS"
+   ]
+  }
+ }
+}

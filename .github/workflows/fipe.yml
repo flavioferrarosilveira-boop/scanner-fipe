@@ -1,0 +1,30 @@
+# Atualiza dados/fipe.json com os preços da Tabela FIPE de todos os carros de dados/carros.json.
+# Roda sozinha todo dia 5 (a FIPE publica a tabela nova no começo do mês) e também pelo botão "Run workflow".
+# Usa a API gratuita da Parallelum (500 consultas por dia). Se não der para todos num dia,
+# os que faltaram são atualizados na próxima execução.
+name: Atualizar tabela FIPE
+on:
+  schedule:
+    - cron: "17 9 5 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Baixar preços
+        run: node scripts/atualizar-fipe.mjs
+        env:
+          FIPE_TOKEN: ${{ secrets.FIPE_TOKEN }}
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/fipe.json
+          git diff --cached --quiet || git commit -m "Atualiza tabela FIPE"
+          git push

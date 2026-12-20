@@ -1,4 +1,7 @@
-// Scanner FIPE: câmera ao vivo + detecção de carros no aparelho + identificação e FIPE no servidor.
+// Scanner FIPE: câmera ao vivo + detecção de carros no aparelho.
+// Dois jeitos de reconhecer o modelo:
+//  - sem API (padrão): modelo treinado no Teachable Machine rodando no iPhone + dados/fipe.json;
+//  - com servidor: Claude via Cloudflare Worker (opcional, pago por uso).
 (function () {
   const $ = (id) => document.getElementById(id);
   const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
@@ -17,7 +20,10 @@
     server: (store.get("sf.server", CFG.server || "") || "").replace(/\/+$/, ""),
     token: store.get("sf.token", ""),
     hq: store.get("sf.hq", "0") === "1",
+    modelo: (store.get("sf.modelo", CFG.modelo || "") || "").trim(),
   });
+  const LOCAL_EVERY_MS = 350;  // intervalo entre leituras do mesmo carro no modo sem API
+  const NAO_TREINADO = 8;      // leituras sem resultado firme antes de dizer "modelo não treinado"
 
   let model = null, tracker = new Tracker(), running = false, inflight = 0;
   const results = new Map();   // id do carro -> { carro, fipe, crop, box }
@@ -52,17 +58,52 @@
       msg.textContent = "Carregando o detector de carros…";
       await tf.ready();
       model = await cocoSsd.load({ base: settings().hq ? "mobilenet_v2" : "lite_mobilenet_v2" });
+      msg.textContent = "Carregando o reconhecedor de modelos…";
+      await setupLocal();
       $("intro").classList.add("hidden");
-      $("badge").textContent = "Ao vivo";
+      $("badge").textContent = liveText();
       $("badge").classList.add("live");
       running = true;
-      if (!settings().server) openSettings();
+      if (!LocalId.ready && !settings().server) openSettings();
       loop();
     } catch (e) {
       msg.textContent = e && e.name === "NotAllowedError"
         ? "Permissão da câmera negada. Libere em Ajustes › Safari › Câmera e tente de novo."
         : "Não foi possível iniciar: " + (e.message || e);
       $("start").disabled = false;
+    }
+  }
+
+  // Carrega o modelo do Teachable Machine (link nas configurações ou pasta modelo/ do site) e a tabela FIPE.
+  async function setupLocal() {
+    await LocalId.loadPrices();
+    const url = settings().modelo || "modelo/";
+    try {
+      await LocalId.load(url);
+      $("badge").dataset.mode = "sem API";
+    } catch (e) {
+      if (settings().modelo) toast("Não carreguei o modelo: confira o link");
+    }
+  }
+
+  // Modo sem API: lê alguns carros por quadro e firma a etiqueta depois de leituras parecidas.
+  function localPass() {
+    const now = performance.now(), vw = video.videoWidth;
+    const due = tracker.visible()
+      .filter((t) => t.misses === 0 && t.box[2] / vw >= MIN_WIDTH && now - (t.lastCls || 0) > LOCAL_EVERY_MS)
+      .sort((a, b) => (a.lastCls || 0) - (b.lastCls || 0))
+      .slice(0, 2);
+    for (const t of due) {
+      t.lastCls = now;
+      const v = LocalId.vote(t, LocalId.classify(video, t.box));
+      if (!v.firm) continue;
+      const prev = results.get(t.id);
+      if (prev && prev.label === v.top.label) { prev.p = v.top.p; prev.ranked = v.ranked.slice(0, 3); continue; }
+      let thumb = "";
+      try { thumb = crop(t.box); } catch {}
+      results.set(t.id, { ...LocalId.result(v.top.label, v.top.p, v.ranked), crop: thumb, at: now });
+      t.state = "done";
+      addChip(t.id);
     }
   }
 
@@ -75,6 +116,7 @@
       for (const t of gone) if (t.state === "done") recent.push({ box: t.box, id: t.id, at: performance.now() });
       while (recent.length && performance.now() - recent[0].at > 3000) recent.shift();
       for (const t of tracker.tracks) consider(t);
+      if (LocalId.ready) localPass();
       draw();
     }
     requestAnimationFrame(loop);
@@ -92,6 +134,7 @@
         return;
       }
     }
+    if (LocalId.ready || !settings().server) return; // sem servidor: o modo sem API cuida
     const big = t.box[2] / vw >= MIN_WIDTH;
     const fresh = t.misses === 0 && t.hits >= MIN_HITS && big && inflight < MAX_PARALLEL;
     if (t.state === "new" && fresh) identify(t);
@@ -169,20 +212,25 @@
       ctx.lineWidth = 3; ctx.strokeStyle = color;
       roundRect(x, y, w, h, 10); ctx.stroke();
 
-      let l1, l2;
-      if (r && r.carro) {
+      let l1, l2, l3;
+      if (r && r.l1) { l1 = r.l1; l2 = r.l2; l3 = r.l3; }
+      else if (r && r.carro) {
         l1 = `${brandShort(r.carro.fabricante)} ${short(r.carro)} ${r.carro.ano_mais_provavel || ""}`.trim();
         l2 = r.fipe && r.fipe.valor ? `FIPE ${brl(r.fipe.valor)}` : r.fipe && r.fipe.erro ? "FIPE não encontrada" : "FIPE…";
       } else if (t.state === "pending") { l1 = "Identificando…"; }
       else if (t.state === "error") { l1 = "Erro — toque para tentar"; }
       else if (t.box[2] / video.videoWidth < MIN_WIDTH) { l1 = "Aproxime"; }
+      else if (t.samples >= NAO_TREINADO) { l1 = "Modelo não treinado"; }
+      else if (t.samples) { l1 = "Reconhecendo…"; }
       else { l1 = "Carro"; }
 
       ctx.font = "600 15px Inter, sans-serif";
       const w1 = ctx.measureText(l1).width;
       ctx.font = "700 18px 'Space Grotesk', sans-serif";
       const w2 = l2 ? ctx.measureText(l2).width : 0;
-      const bw = Math.max(w1, w2) + 20, bh = l2 ? 50 : 30;
+      ctx.font = "600 15px Inter, sans-serif";
+      const w3 = l3 ? ctx.measureText(l3).width : 0;
+      const bw = Math.max(w1, w2, w3) + 20, bh = l3 ? 70 : l2 ? 50 : 30;
       let bx = Math.min(Math.max(4, x), canvas.clientWidth - bw - 4), by = y - bh - 6;
       if (by < 60) by = y + 6;
       ctx.fillStyle = r ? "#1240e0" : "rgba(0,0,0,.72)";
@@ -190,6 +238,7 @@
       ctx.fillStyle = "#fff";
       ctx.font = "600 15px Inter, sans-serif"; ctx.fillText(l1, bx + 10, by + 20);
       if (l2) { ctx.font = "700 18px 'Space Grotesk', sans-serif"; ctx.fillText(l2, bx + 10, by + 42); }
+      if (l3) { ctx.font = "600 15px Inter, sans-serif"; ctx.fillText(l3, bx + 10, by + 62); }
       t.hit = [Math.min(x, bx), Math.min(y, by), Math.max(x + w, bx + bw) - Math.min(x, bx), Math.max(y + h, by + bh) - Math.min(y, by)];
     }
   }
@@ -201,6 +250,7 @@
     const t = hits.sort((a, b) => a.box[2] * a.box[3] - b.box[2] * b.box[3])[0];
     if (!t) return;
     if (results.has(t.id)) openDetails(t.id);
+    else if (LocalId.ready || !settings().server) return;
     else if (t.state === "error" || t.state === "new") { t.state = "new"; t.tries = 0; if (inflight < MAX_PARALLEL) identify(t); }
   });
 
@@ -218,6 +268,11 @@
       strip.prepend(b);
     }
     b.querySelector("img").src = r.crop;
+    if (r.local) {
+      b.querySelector("b").textContent = r.l1;
+      b.querySelector("span").textContent = [r.l2, r.l3].filter(Boolean).join(" · ");
+      return;
+    }
     b.querySelector("b").textContent = `${brandShort(r.carro.fabricante)} ${short(r.carro)}`;
     b.querySelector("span").textContent = r.fipe && r.fipe.valor ? brl(r.fipe.valor) : "FIPE não encontrada";
   }
@@ -225,9 +280,45 @@
   // ---------- detalhes ----------
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  function openLocalDetails(r) {
+    const f = r.fipe;
+    $("sTitle").textContent = "Detalhes do carro";
+    const body = $("sBody");
+    body.replaceChildren();
+    if (r.crop) { const img = el("img", "crop"); img.src = r.crop; img.alt = "Recorte do carro"; body.append(img); }
+    body.append(el("div", "brand", f ? f.marca : "Reconhecido no aparelho"), el("div", "model", r.label));
+    const pct = Math.round(r.p * 100);
+    const bar = el("div", "bar"); const fill = el("i"); fill.style.width = pct + "%"; bar.append(fill);
+    body.append(el("p", "note", `Confiança do reconhecimento: ${pct}%`), bar);
+    const outros = r.ranked.slice(1).filter((x) => x.p >= 0.05);
+    if (outros.length) body.append(el("p", "note", "Também parecido com: " + outros.map((x) => `${x.label} (${Math.round(x.p * 100)}%)`).join(", ")));
+
+    if (!f) {
+      body.append(el("p", "note", "Este modelo não está em dados/carros.json, então não tenho o preço dele. Veja o README para adicionar."));
+      $("sheet").showModal();
+      return;
+    }
+    const zk = el("div", "fipe");
+    zk.append(el("small", null, "Preço de fábrica (0 km na FIPE)"), el("strong", null, f.zero_km ? brl(f.zero_km) : "Fora de linha"),
+      el("small", null, f.zero_km ? "Valor de tabela do carro novo" : "A FIPE não tem valor de 0 km: o modelo ou esta versão não é mais vendido"));
+    body.append(zk);
+
+    body.append(el("h3", null, "Valor FIPE por ano"));
+    body.append(el("p", "note", "Pela imagem não dá para saber o ano. Veja a linha do ano do carro."));
+    const tbl = el("table"), tb = el("tbody");
+    f.anos.forEach((a) => { const tr = el("tr"); tr.append(el("td", null, String(a.ano)), el("td", null, a.combustivel || ""), el("td", "n", brl(a.valor))); tb.append(tr); });
+    tbl.append(tb); body.append(tbl);
+
+    body.append(el("p", "note", `Versão de referência: ${f.versao}${f.codigo_fipe ? " (código " + f.codigo_fipe + ")" : ""}. Tabela de ${f.mes_referencia || "?"}.`));
+    if (f.outras_versoes && f.outras_versoes.length) body.append(el("p", "note", "Outras versões (preços diferentes): " + f.outras_versoes.join("; ")));
+    body.append(el("p", "note", "Confira sempre o valor no site oficial da FIPE antes de negociar."));
+    $("sheet").showModal();
+  }
+
   function openDetails(id) {
     const r = results.get(id);
     if (!r) return;
+    if (r.local) return openLocalDetails(r);
     const c = r.carro, f = r.fipe || {};
     $("sTitle").textContent = "Detalhes do carro";
     const body = $("sBody");
@@ -309,7 +400,7 @@
   // ---------- configurações ----------
   function openSettings() {
     const s = settings();
-    $("server").value = s.server; $("token").value = s.token; $("hq").checked = s.hq;
+    $("server").value = s.server; $("token").value = s.token; $("hq").checked = s.hq; $("modelo").value = s.modelo;
     $("setMsg").textContent = ""; $("setMsg").className = "msg";
     $("settings").showModal();
   }
@@ -319,26 +410,44 @@
     store.set("sf.server", $("server").value.trim());
     store.set("sf.token", $("token").value);
     store.set("sf.hq", $("hq").checked ? "1" : "0");
+    const modeloChanged = $("modelo").value.trim() !== settings().modelo;
+    store.set("sf.modelo", $("modelo").value.trim());
+    if (modeloChanged && running) {
+      results.clear(); tracker = new Tracker();
+      setupLocal().then(() => toast(LocalId.ready ? "Modelo carregado" : "Modelo não carregado"));
+    }
     if (hqChanged && running) cocoSsd.load({ base: $("hq").checked ? "mobilenet_v2" : "lite_mobilenet_v2" }).then((m) => (model = m));
   });
   $("test").addEventListener("click", async () => {
-    const m = $("setMsg");
+    const m = $("setMsg"), out = [];
     m.className = "msg"; m.textContent = "Testando…";
+    let ok = true;
+    const modelo = $("modelo").value.trim() || "modelo/";
     try {
-      const server = $("server").value.trim().replace(/\/+$/, "");
-      const r = await fetch(server + "/ping", { headers: { "x-app-token": $("token").value } });
-      if (r.status === 401) throw new Error("Senha do app incorreta.");
-      if (!r.ok) throw new Error("O servidor respondeu " + r.status);
-      m.className = "msg ok"; m.textContent = "Conexão OK.";
-    } catch (e) {
-      m.className = "msg err"; m.textContent = e.message === "Failed to fetch" ? "Não consegui acessar o servidor. Confira o endereço." : e.message;
+      const r = await fetch((modelo.endsWith("/") ? modelo : modelo + "/") + "metadata.json");
+      if (!r.ok) throw 0;
+      const meta = await r.json();
+      out.push(`Modelo OK: ${meta.labels.length} modelos de carro (${meta.labels.slice(0, 4).join(", ")}${meta.labels.length > 4 ? "…" : ""}).`);
+      const semPreco = meta.labels.filter((l) => !/^(outro|fundo|nenhum)/i.test(l) && !(LocalId.prices.carros || {})[l]);
+      if (semPreco.length) out.push("Sem preço na tabela: " + semPreco.join(", ") + ".");
+    } catch { ok = false; out.push($("modelo").value.trim() ? "Não encontrei o modelo nesse link." : "Nenhum modelo configurado."); }
+    const server = $("server").value.trim().replace(/\/+$/, "");
+    if (server) {
+      try {
+        const r = await fetch(server + "/ping", { headers: { "x-app-token": $("token").value } });
+        if (r.status === 401) throw new Error("Servidor: senha incorreta.");
+        if (!r.ok) throw new Error("Servidor respondeu " + r.status + ".");
+        out.push("Servidor OK.");
+      } catch (e) { ok = false; out.push(e.message === "Failed to fetch" ? "Não consegui acessar o servidor." : e.message); }
     }
+    m.className = "msg " + (ok ? "ok" : "err"); m.textContent = out.join(" ");
   });
 
+  const liveText = () => (LocalId.ready ? "Ao vivo · sem API" : "Ao vivo");
   function toast(t) {
     $("badge").textContent = t.length > 40 ? t.slice(0, 40) + "…" : t;
     clearTimeout(toast.h);
-    toast.h = setTimeout(() => { $("badge").textContent = "Ao vivo"; }, 4000);
+    toast.h = setTimeout(() => { $("badge").textContent = liveText(); }, 4000);
   }
 
   if (location.hash === "#debug") window.__sf = { get tracker() { return tracker; }, get inflight() { return inflight; }, results };

@@ -1,0 +1,1585 @@
+{
+ "atualizado": "2026-12-20",
+ "fonte": "Tabela FIPE via fipe.parallelum.com.br",
+ "carros": {
+  "Chevrolet Onix": {
+   "marca": "GM - Chevrolet",
+   "versao": "ONIX HATCH LT 1.0 12V TB Flex 5p Aut.",
+   "codigo_fipe": "004514-4",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 114255,
+   "anos": [
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 91245
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 88914
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 78642
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 72204
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 67888
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 66020
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 64096
+    }
+   ],
+   "outras_versoes": [
+    "ONIX HATCH 1.0 12V TB Flex 5p Aut.",
+    "ONIX HATCH ECO 1.0 12V TB 5p Aut.",
+    "ONIX HATCH ACTIV 1.0 12V TB Flex 5p Aut.",
+    "ONIX HATCH LT 1.0 12V TB Flex 5p Mec.",
+    "ONIX HATCH LTZ 1.0 12V TB Flex 5p Aut.",
+    "ONIX HATCH PREM. 1.0 12V TB Flex 5p Aut.",
+    "ONIX HATCH RS 1.0 TB 12V Flex 5p Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Strada": {
+   "marca": "Fiat",
+   "versao": "Strada Freedom 1.3 Flex 8V CD",
+   "codigo_fipe": "001530-0",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 126714,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 117172
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 108793
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 104579
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 97382
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 92571
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 89456
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 83828
+    }
+   ],
+   "outras_versoes": [
+    "Strada Freedom 1.4 Flex 8V CD",
+    "Strada Volcano 1.3 Flex 8V CD",
+    "Strada Freedom 1.3 Flex 8V  CS Plus",
+    "Strada Opening Edition 1.3 Flex 8V CD",
+    "Strada Ranch 1.3 Flex 8V CD Aut.",
+    "Strada Volc.TRIBUTO 125 1.3 Flex CD Aut.",
+    "Strada Volcano 1.3 Flex 8V CD Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "BYD Dolphin Mini": {
+   "marca": "BYD",
+   "versao": "Dolphin Mini GS (Elétrico)",
+   "codigo_fipe": "095010-6",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 120722,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Elétrico",
+     "valor": 113374
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Elétrico",
+     "valor": 108823
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Elétrico",
+     "valor": 101757
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Elétrico",
+     "valor": 97818
+    }
+   ],
+   "outras_versoes": [
+    "Dolphin Mini GL"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Chevrolet Onix Plus": {
+   "marca": "GM - Chevrolet",
+   "versao": "ONIX SEDAN Plus 1.0 12V TB Flex Aut.",
+   "codigo_fipe": "004499-7",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 108329,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 99366
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 90389
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 86240
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 79248
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 72710
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 68812
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 65208
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 62269
+    }
+   ],
+   "outras_versoes": [
+    "ONIX SEDAN Plus LT 1.0 12V TB Flex Aut.",
+    "ONIX SEDAN Plus LTZ 1.0 12V TB Flex Aut.",
+    "ONIX SEDAN Plus 1.0 12V TB Flex Mec.",
+    "ONIX SEDAN Plus ECO 1.0 12V TB Aut.",
+    "ONIX SEDAN Plus LT 1.0 12V TB Flex Mec.",
+    "ONIX SEDAN Plus LTZ 1.0 12V TB Flex Mec.",
+    "ONIX SEDAN Plus LT 1.0 12V Flex 4p Mec."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Chevrolet Tracker": {
+   "marca": "GM - Chevrolet",
+   "versao": "TRACKER LT 1.0 Turbo 12V Flex Aut.",
+   "codigo_fipe": "004522-5",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 139680,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 126149
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 120348
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 103604
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 98985
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 91478
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 88045
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 83800
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 78787
+    }
+   ],
+   "outras_versoes": [
+    "TRACKER 1.0 Turbo 12V Flex Aut. ",
+    "TRACKER LTZ 1.0 Turbo 12V Flex Aut.",
+    "TRACKER Midnight 1.0 Turbo 12V Flex Aut.",
+    "TRACKER Premier 1.0 Turbo 12V Flex Aut.",
+    "TRACKER LT 1.4 Turbo 16V Flex 4x2 Aut.",
+    "TRACKER 1.0 Turbo 12V Flex Mec.",
+    "TRACKER 1.2 Turbo 12V Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Chevrolet S10": {
+   "marca": "GM - Chevrolet",
+   "versao": "S10 Pick-Up LTZ 2.8 TDI 4x4 CD Dies.Aut",
+   "codigo_fipe": "004397-4",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 300237,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Diesel",
+     "valor": 255260
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Diesel",
+     "valor": 242237
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Diesel",
+     "valor": 235455
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Diesel",
+     "valor": 187445
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Diesel",
+     "valor": 171990
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Diesel",
+     "valor": 166992
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Diesel",
+     "valor": 161171
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Diesel",
+     "valor": 149994
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Diesel",
+     "valor": 143876
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Diesel",
+     "valor": 137162
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Diesel",
+     "valor": 133145
+    }
+   ],
+   "outras_versoes": [
+    "S10 Pick-Up LT 2.8 TDI 4x4 CD Diesel",
+    "S10 Pick-Up LTZ 2.8 TDI 4x2 CD Dies.Aut",
+    "S10 Pick-Up RODEIO 2.8 TDI 4x4 CD Dies.",
+    "S10 Pick-Up 100 Anos 2.8 TDI 4x4 CD Aut.",
+    "S10 Pick-Up LS 2.8 TDI 4x4 CD Dies. Mec.",
+    "S10 Pick-Up LT 2.8 TDI 4x4 CD Diesel Aut",
+    "S10 Pick-Up LTZ 2.8 TDI 4x2 CD Dies. Mec"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Chevrolet Spin": {
+   "marca": "GM - Chevrolet",
+   "versao": "SPIN LT 1.8 8V Econo.Flex 5p Aut.",
+   "codigo_fipe": "004415-6",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 139702,
+   "anos": [
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 118280
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 109460
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 85855
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 79498
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 73173
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 71388
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 65099
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 60657
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Flex",
+     "valor": 50678
+    }
+   ],
+   "outras_versoes": [
+    "SPIN 1.8 8V Econo.Flex 5p Aut.",
+    "SPIN ACTIV7 1.8 8V Econo.Flex 5p Aut.",
+    "SPIN ADVANTAGE 1.8 8V Econo.Flex 5p Aut.",
+    "SPIN LS 1.8 8V Econo.Flex 5p Aut.",
+    "SPIN LT 1.8 8V Econo.Flex 5p Mec.",
+    "SPIN LTZ 1.8 8V Econo.Flex 5p Aut.",
+    "SPIN PREMIER 1.8 8V Econo.Flex 5p Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Argo": {
+   "marca": "Fiat",
+   "versao": "ARGO DRIVE 1.0 6V Flex",
+   "codigo_fipe": "001494-0",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 95328,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 83888
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 75811
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 69631
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 66628
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 62756
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 58734
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 54345
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 52263
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 49499
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 47895
+    }
+   ],
+   "outras_versoes": [
+    "ARGO DRIVE TRIBUTO 125 1.0 6V Flex",
+    "ARGO 1.0 6V Flex",
+    "ARGO DRIVE 1.3 8V Flex",
+    "ARGO DRIVE 1.3 8V Flex Aut.",
+    "ARGO DRIVE GSR 1.3 8V Flex",
+    "ARGO DRIVE S-DESIGN 1.3 8V Flex",
+    "ARGO ENDURANCE 1.3 8V Flex"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Mobi": {
+   "marca": "Fiat",
+   "versao": "MOBI LIKE 1.0 Fire Flex 5p.",
+   "codigo_fipe": "001461-3",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 74820,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 69869
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 67031
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 60509
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 55514
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 52043
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 49091
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 45974
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 44656
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 43482
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 42339
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Flex",
+     "valor": 41186
+    }
+   ],
+   "outras_versoes": [
+    "MOBI LIKE ON 1.0 Fire Flex 5p.",
+    "MOBI TREKKING 1.0 Flex 5p.",
+    "MOBI DRIVE 1.0 Flex 6V 5p",
+    "MOBI EASY 1.0 Fire Flex 5p.",
+    "MOBI EASY COMFORT 1.0 Flex 5p.",
+    "MOBI WAY 1.0 Fire Flex 5p.",
+    "MOBI DRIVE GSR 1.0 Flex 6V 5p"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Cronos": {
+   "marca": "Fiat",
+   "versao": "CRONOS DRIVE 1.3 8V Flex",
+   "codigo_fipe": "001505-9",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 110155,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 94500
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 90775
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 83503
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 78379
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 72599
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 66073
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 64210
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 60765
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 59239
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 44712
+    }
+   ],
+   "outras_versoes": [
+    "CRONOS DRIVE 1.3 8V Flex Aut.",
+    "CRONOS DRIVE GSR 1.3 8V Flex",
+    "CRONOS 1.3 8V Flex",
+    "CRONOS DRIVE 1.0 6V Flex",
+    "CRONOS DRIVE 1.8 16V Flex Aut.",
+    "CRONOS PRECISION 1.3 8V Flex Aut.",
+    "CRONOS 1.0 6V Flex"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Pulse": {
+   "marca": "Fiat",
+   "versao": "PULSE DRIVE 1.3 8V Flex Aut.",
+   "codigo_fipe": "001544-0",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 110321,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 103461
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 97121
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 91845
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 87871
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 84908
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 82435
+    }
+   ],
+   "outras_versoes": [
+    "PULSE DRIVE 1.3 8V Flex Mec. ",
+    "PULSE ABARTH 1.3 Turbo 16V Flex Aut.",
+    "PULSE DRIVE 1.0 Turbo 200 Flex Aut.",
+    "PULSE 1.0 Turbo 200  Flex Aut.",
+    "PULSE AUDACE 1.0 Turbo 200 Flex Aut.",
+    "PULSE IMPETUS 1.0 TURBO 200 Flex Aut.",
+    "PULSE TRIBUTO 125 1.0 TB. 200 Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Fastback": {
+   "marca": "Fiat",
+   "versao": "Fastback 1.0 200 Turbo Flex Aut",
+   "codigo_fipe": "001568-7",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 117984,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 110025
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 106678
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 100922
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 95092
+    }
+   ],
+   "outras_versoes": [
+    "Fastback Audace 1.0 200 T. Flex Aut",
+    "Fastback Smart Drive 1.0 200 Turbo Aut",
+    "Fastback ABARTH Turbo Flex 1.3 Aut.",
+    "Fastback Audace 200 TB Aut (Hibrído)",
+    "Fastback Impetus 1.0 200 T. Flex Aut",
+    "Fastback Tributo 125 1.0 Turb. Flex Aut ",
+    "Fastback Impetus 200 T. Aut (Hibrído)"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Fiat Toro": {
+   "marca": "Fiat",
+   "versao": "Toro Freedom 1.3 T270 4x2 Flex Aut.",
+   "codigo_fipe": "001538-5",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 165100,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 152145
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 138055
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 123940
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 116805
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 109999
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 101377
+    }
+   ],
+   "outras_versoes": [
+    "Toro Freedom 1.8 16V Flex Aut.",
+    "Toro Freedom 2.4 16V Flex Aut.",
+    "Toro Endurance 1.3 T270 4x2 Flex Aut.",
+    "Toro Freedom Road 1.8 16V Flex Aut.",
+    "Toro Freedom Road 2.4 16V Flex Aut.",
+    "Toro Volcano 1.3 T270 4x2 Flex Aut.",
+    "Toro Ultra 1.3 16V 4x2 TB Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Volkswagen Polo": {
+   "marca": "VW - VolksWagen",
+   "versao": "Polo 1.0 Flex 12V 5p",
+   "codigo_fipe": "005479-8",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": null,
+   "anos": [
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 69061
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 65367
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 63470
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 61921
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 60410
+    }
+   ],
+   "outras_versoes": [
+    "Polo 1.0 MPI Flex 12V 5p",
+    "Polo 1.0 TSI Flex 12V 5p",
+    "Polo Robust 1.0 Flex 12V 5p",
+    "Polo Comfortline TSI 1.0 Flex 12V Aut.",
+    "Polo Highline TSI 1.0 Flex 12V Aut.",
+    "Polo Sense TSI 1.0 Flex 12V Aut",
+    "Polo Comfort. 200 TSI 1.0 Flex 12V Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Volkswagen Virtus": {
+   "marca": "VW - VolksWagen",
+   "versao": "VIRTUS TSI 1.0 Flex 12V 4p Aut.",
+   "codigo_fipe": "005543-3",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 132191,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 119368
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 106534
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 97549
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 92246
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 86818
+    }
+   ],
+   "outras_versoes": [
+    "VIRTUS TSI 1.0 Flex 12V 4p Mec.",
+    "VIRTUS Comfort. 200 TSI 1.0 Flex 12V Aut",
+    "VIRTUS Highline 200 TSI 1.0 Flex 12V Aut",
+    "VIRTUS 1.6 MSI Flex 16V 4p Aut.",
+    "VIRTUS GTS 1.4 TSI 16V Flex 4p",
+    "VIRTUS Sense 1.0 Flex 12V 5p Mec. ",
+    "VIRTUS Sense 1.6 Flex 16V 5p Aut. "
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Volkswagen T-Cross": {
+   "marca": "VW - VolksWagen",
+   "versao": "T-Cross 200 TSI 1.0  Flex 12V 5p Aut.",
+   "codigo_fipe": "005510-7",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 138566,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 123097
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 119729
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 113468
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 102558
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 96906
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 93278
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 89671
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 87395
+    }
+   ],
+   "outras_versoes": [
+    "T-Cross Comfor. 200 TSI 1.0 Flex 5p Aut.",
+    "T-Cross Sense 200 TSI 1.0 Flex 5p Aut.",
+    "T-Cross Rock in Rio 200 TSI 1.0 5p Aut.",
+    "T-Cross 1.0 TSI Flex 12V 5p Mec.",
+    "T-Cross Ext. 250 TSI 1.4 Flex 16V 5p Aut",
+    "T-Cross Hig. 250 TSI 1.4 Flex 16V 5p Aut"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Volkswagen Nivus": {
+   "marca": "VW - VolksWagen",
+   "versao": "Nivus Comfortline 1.0 200 TSI Flex Aut.",
+   "codigo_fipe": "005525-5",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 145811,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 137113
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 117541
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 114652
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 100674
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 96808
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 94365
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 91521
+    }
+   ],
+   "outras_versoes": [
+    "Nivus Highline 1.0 200 TSI Flex Aut.",
+    "Nivus Sense 1.0 200 TSI Flex Aut.",
+    "Nivus GTS 1.4 250 TSI Flex Aut.",
+    "Nivus Launching Ed. 1.0 200 TSI Flex Aut"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Volkswagen Saveiro": {
+   "marca": "VW - VolksWagen",
+   "versao": "Saveiro Robust 1.6 Total Flex 8V",
+   "codigo_fipe": "005459-3",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": null,
+   "anos": [
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 65298
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 61369
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 57756
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 54720
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 52783
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 51495
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Flex",
+     "valor": 47240
+    }
+   ],
+   "outras_versoes": [
+    "Saveiro Robust 1.6 16V",
+    "Saveiro Robust 1.6 Total Flex 16V ",
+    "Saveiro Robust 1.6 Total Flex 16V CD",
+    "Saveiro Robust 1.6 Total Flex 8V CD",
+    "Saveiro Startline 1.6 T.Flex 8V",
+    "Saveiro Trendline 1.6 T.Flex 8V",
+    "Saveiro CROSS 1.6 T.Flex 16V CD"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Hyundai HB20": {
+   "marca": "Hyundai",
+   "versao": "HB20 Comfort 1.0 Flex 12V Mec.",
+   "codigo_fipe": "015215-3",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 90151,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 84098
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 79064
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 69453
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 63286
+    }
+   ],
+   "outras_versoes": [
+    "HB20 Comfort 1.0 TB Flex 12V Aut",
+    "HB20 Comfort 1.0 TB Flex 12V Mec",
+    "HB20 Comfort Plus 1.0 Flex 12V Mec.",
+    "HB20 Comfort Plus 1.0 TB Flex 12V Aut.",
+    "HB20 Comfort Plus 1.0 TB Flex 12V Mec.",
+    "HB20 Comfort Style 1.0 TB Flex 12V Mec.",
+    "HB20 Edição Especial 1.0 Flex Mec."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Hyundai Creta": {
+   "marca": "Hyundai",
+   "versao": "Creta Comfort 1.0 TB 12V Flex Aut.",
+   "codigo_fipe": "015200-5",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 140201,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 129837
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 126455
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 115196
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 104559
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 101559
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 98663
+    }
+   ],
+   "outras_versoes": [
+    "Creta Comfort Safety 1.0 TB 12V Aut.",
+    "Creta Comfort Plus 1.0 TB 12V Flex Aut.",
+    "Creta Action 1.0 TB 12V Aut.",
+    "Creta Limited 1.0 TB 12V Flex Aut.",
+    "Creta Platinum 1.0 TB 12V Flex Aut.",
+    "Creta Limit. Safety 1.0 TB 12V Flex Aut.",
+    "Creta N Line 1.0 TB 12V Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Renault Kwid": {
+   "marca": "Renault",
+   "versao": "KWID Zen 1.0 Flex 12V 5p Mec.",
+   "codigo_fipe": "025266-2",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 67516,
+   "anos": [
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 62630
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 54471
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 49790
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 46346
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 44086
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 39244
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 38286
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 37352
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 34901
+    }
+   ],
+   "outras_versoes": [
+    "Kwid ConnecTV 1.0 Flex 12V Mec.",
+    "KWID Iconic 1.0 Flex 12V 5p Mec.",
+    "KWID Intense 1.0 Flex 12V 5p Mec.",
+    "KWID Life 1.0 Flex 12V 5p Mec.",
+    "KWID OUTSIDER 1.0 Flex 12V 5p Mec.",
+    "KWID Evolution 1.0 12V 5p Mec.",
+    "KWID Techno 1.0 12V 5p Mec."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Renault Duster": {
+   "marca": "Renault",
+   "versao": "DUSTER Intense 1.6 16V Flex Aut.",
+   "codigo_fipe": "025301-4",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": null,
+   "anos": [
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 89419
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 85488
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 83106
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 79945
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 74189
+    }
+   ],
+   "outras_versoes": [
+    "DUSTER Intense Plus 1.6 16V Flex Aut.",
+    "DUSTER Authent. 1.6 Flex 16V Aut.",
+    "DUSTER Dynamique 1.6 Flex 16V Aut.",
+    "DUSTER Expression 1.6 Flex 16V Aut.",
+    "DUSTER GoPro 1.6 16V Flex Aut.",
+    "DUSTER Iconic 1.6 16V Flex Aut.",
+    "DUSTER Intense 1.6 16V Flex Mec."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Toyota Corolla": {
+   "marca": "Toyota",
+   "versao": "Corolla XEi 2.0 Flex 16V Aut.",
+   "codigo_fipe": "002111-3",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 171377,
+   "anos": [
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 157322
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 147446
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 133549
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 121449
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 117605
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Flex",
+     "valor": 114736
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 111220
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 100011
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Flex",
+     "valor": 96096
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Flex",
+     "valor": 85943
+    }
+   ],
+   "outras_versoes": [
+    "Corolla Dynamic 2.0 Flex 16V Aut.",
+    "Corolla GLi 2.0 16V Flex Aut.",
+    "Corolla XRS 2.0 Flex 16V Aut.",
+    "Corolla GR-Sport 2.0 Flex 16V Aut.",
+    "Corolla XEi 1.8/1.8 Flex 16V Aut.",
+    "Corolla Fielder SW 1.8/1.8 XEi Flex Aut.",
+    "Corolla GLi 1.8 Flex 16V  Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Toyota Corolla Cross": {
+   "marca": "Toyota",
+   "versao": "Corolla Cross XRE 2.0 16V Flex Aut.",
+   "codigo_fipe": "002203-9",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 190521,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 173689
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 161322
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 153824
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 136760
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 127641
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 121998
+    }
+   ],
+   "outras_versoes": [
+    "Corolla Cross XR 2.0 16V Flex Aut.",
+    "Corolla Cross XRX 2.0 16V Flex Aut.",
+    "Corolla Cross GR-S 2.0 16V Flex Aut.",
+    "Corolla Cross SE 1.8 16V Aut. (Híbrido)",
+    "Corolla Cross XRV 1.8 16V Aut. (Híbrido)",
+    "Corolla Cross XRX 1.8 16V Aut. (Híbrido)"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Toyota Hilux": {
+   "marca": "Toyota",
+   "versao": "Hilux CD SRV 4x4 2.8 TDI Diesel Aut.",
+   "codigo_fipe": "002143-1",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 283201,
+   "anos": [
+    {
+     "ano": 2026,
+     "combustivel": "Diesel",
+     "valor": 257353
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Diesel",
+     "valor": 246697
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Diesel",
+     "valor": 225576
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Diesel",
+     "valor": 213920
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Diesel",
+     "valor": 202172
+    },
+    {
+     "ano": 2021,
+     "combustivel": "Diesel",
+     "valor": 193624
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Diesel",
+     "valor": 181821
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Diesel",
+     "valor": 177386
+    },
+    {
+     "ano": 2018,
+     "combustivel": "Diesel",
+     "valor": 163963
+    },
+    {
+     "ano": 2017,
+     "combustivel": "Diesel",
+     "valor": 159963
+    }
+   ],
+   "outras_versoes": [
+    "Hilux CD 4x4 2.8  Diesel Aut.",
+    "Hilux CD SR 4x4 2.8 TDI Diesel Aut.",
+    "Hilux CD SRX 4x4 2.8 TDI 16V Diesel Aut.",
+    "Hilux CD 4x4 2.8 Diesel Mec.",
+    "Hilux CD DLX 4x4 2.8 Diesel",
+    "Hilux CD SR5 4x4 2.8 Diesel",
+    "Hilux CS 4x4 2.8 TDI Diesel Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Toyota Yaris": {
+   "marca": "Toyota",
+   "versao": "YARIS XL Sedan 1.5 Flex 16V 4p Aut.",
+   "codigo_fipe": "002168-7",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": null,
+   "anos": [
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 91475
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 86419
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 82089
+    },
+    {
+     "ano": 2020,
+     "combustivel": "Flex",
+     "valor": 75749
+    },
+    {
+     "ano": 2019,
+     "combustivel": "Flex",
+     "valor": 73114
+    }
+   ],
+   "outras_versoes": [
+    "YARIS XL 1.5 Flex 16V 5p Aut.",
+    "YARIS XL Live Sedan 1.5 Flex 16V 4p Aut.",
+    "YARIS XL Plus Con. 1.5 Flex 16V 5p Aut.",
+    "YARIS XL Plus T. Sed. 1.5 Flex 16V Aut.",
+    "YARIS S 1.5 Flex 16V 5p Aut.",
+    "YARIS XL 1.3 Flex 16V 5p Aut.",
+    "YARIS XLS 1.5 Flex 16V 5p Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Jeep Renegade": {
+   "marca": "Jeep",
+   "versao": "Renegade Altitude T270 1.3 TB Flex Aut.",
+   "codigo_fipe": "017105-0",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 126317,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 116572
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 111093
+    }
+   ],
+   "outras_versoes": [
+    "Renegade Longitude T270 1.3 TB 4x2 Aut.",
+    "Renegade SAHARA T270 1.3 TB 4x2 Aut.",
+    "Renegade T270 1.3 TB 4x2 Flex Aut.",
+    "Renegade Trailhawk T270 1.3 TB Flex Aut.",
+    "Renegade Long. T270 1.3 TB 4x2 Flex Aut.",
+    "Renegade S T270 1.3 TB 4x4 Flex Aut.",
+    "Renegade Sport T270 1.3 TB 4x2 Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Jeep Compass": {
+   "marca": "Jeep",
+   "versao": "COMPASS LONG. T270 1.3 TB 4x2 Flex Aut.",
+   "codigo_fipe": "017071-2",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 196452,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 168948
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 149550
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 136352
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 126062
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 118911
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 110648
+    }
+   ],
+   "outras_versoes": [
+    "COMPASS Longitude Night Eagle T270 1.3 TB 4x2 Aut.",
+    "COMPASS S T270 1.3 TB 4x2 Aut.",
+    "COMPASS S T270 1.3 TB 4x2 Flex Aut.",
+    "COMPASS SPORT T270 1.3 TB 4x2 Flex Aut.",
+    "COMPASS LONGITUDE 2.0 4x2 Flex 16V Aut.",
+    "COMPASS LONGITUDE 2.0 4x4 Dies. 16V Aut.",
+    "COMPASS S 1.3 TB 4XE Aut. (Híbrido)"
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Nissan Kicks": {
+   "marca": "Nissan",
+   "versao": "KICKS Active 1.6 16V Flex Aut.",
+   "codigo_fipe": "023186-0",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": null,
+   "anos": [
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 93632
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 90727
+    },
+    {
+     "ano": 2022,
+     "combustivel": "Flex",
+     "valor": 88120
+    }
+   ],
+   "outras_versoes": [
+    "KICKS SV Limited 1.6 16V Flex 5p Aut.",
+    "KICKS Advance 1.6 16V Flex Aut.",
+    "KICKS Exclusive 1.6 16V Flex Aut.",
+    "KICKS Sense 1.6 16V Flex Aut.",
+    "KICKS XPlay 1.6 16V Flex Aut.",
+    "KICKS Active S 1.6 16V Flex Aut.",
+    "KICKS Play Sense 1.6 16V Flex Aut."
+   ],
+   "atualizado": "2026-12-20"
+  },
+  "Honda HR-V": {
+   "marca": "Honda",
+   "versao": "HR-V EX 1.5 Flex Sensing 16V 5p Aut.",
+   "codigo_fipe": "014109-7",
+   "mes_referencia": "dezembro de 2026",
+   "zero_km": 165323,
+   "anos": [
+    {
+     "ano": 2027,
+     "combustivel": "Flex",
+     "valor": 154133
+    },
+    {
+     "ano": 2026,
+     "combustivel": "Flex",
+     "valor": 148664
+    },
+    {
+     "ano": 2025,
+     "combustivel": "Flex",
+     "valor": 135941
+    },
+    {
+     "ano": 2024,
+     "combustivel": "Flex",
+     "valor": 129148
+    },
+    {
+     "ano": 2023,
+     "combustivel": "Flex",
+     "valor": 125976
+    }
+   ],
+   "outras_versoes": [
+    "HR-V Advance 1.5  Flex TB 16V 5p Aut.",
+    "HR-V EXL 1.5 Flex Sensing 16V 5p Aut.",
+    "HR-V Touring 1.5 Flex TB 16V 5p Aut.",
+    "HR-V EX 1.8 Flexone 16V 5p Aut.",
+    "HR-V EXL 1.8 Flexone 16V 5p Aut.",
+    "HR-V LX 1.8 Flexone 16V 5p Aut.",
+    "HR-V Touring 1.8 Flexone 16V 5p Aut."
+   ],
+   "atualizado": "2026-12-20"
+  }
+ }
+}

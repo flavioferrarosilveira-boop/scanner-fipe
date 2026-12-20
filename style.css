@@ -64,3 +64,10 @@ input[type=url],input[type=password]{font:16px Inter,sans-serif;min-height:46px;
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row button{flex:1 1 140px}
 #setMsg.err{color:#d3123f}#setMsg.ok{color:#0b8a52}
+.hint{margin:-8px 0 0;font-size:13px;color:var(--mute)}
+#setForm details{display:grid;gap:14px}
+#setForm summary{font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center;cursor:pointer}
+#setForm details[open]>label{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 4px;border-bottom:1px solid #e3e8f8}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}

@@ -34,7 +34,7 @@
 <section id="intro">
   <svg viewBox="0 0 220 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 62v-14l18-6 26-22h74l34 22 36 8c6 2 8 6 8 12v10"/><path d="M58 42h104M106 20v22"/><circle cx="54" cy="66" r="13"/><circle cx="168" cy="66" r="13"/><path d="M67 66h88M14 66h27M181 66h25"/></svg>
   <h1>Aponte para os carros</h1>
-  <p>Cada carro na tela ganha uma caixa. Em poucos segundos aparecem o modelo e o valor FIPE em cima dele. Toque num carro para ver os detalhes.</p>
+  <p>Cada carro na tela ganha uma caixa com o modelo, o preço de 0 km e a faixa FIPE. Toque num carro para ver o valor de cada ano.</p>
   <button id="start" class="primary">Ligar câmera</button>
   <p id="introMsg" class="msg" role="status"></p>
 </section>
@@ -49,16 +49,22 @@
 <dialog id="settings">
   <form id="setForm" method="dialog">
     <h2>Configurações</h2>
+    <label>Link do modelo (Teachable Machine)
+      <input id="modelo" type="url" inputmode="url" autocomplete="off" placeholder="https://teachablemachine.withgoogle.com/models/...">
+    </label>
+    <p class="hint">Modo sem API, grátis. Deixe vazio se o modelo estiver na pasta modelo/ do site.</p>
+    <details><summary>Servidor com Claude (opcional, pago)</summary>
     <label>Endereço do servidor
       <input id="server" type="url" inputmode="url" autocomplete="off" placeholder="https://scanner-fipe.seu-nome.workers.dev">
     </label>
     <label>Senha do app
       <input id="token" type="password" autocomplete="off" placeholder="o APP_TOKEN que você criou">
     </label>
+    </details>
     <label class="check"><input id="hq" type="checkbox"> Detector mais preciso (mais lento)</label>
     <p class="msg" id="setMsg" role="status"></p>
     <div class="row">
-      <button type="button" id="test" class="ghost">Testar conexão</button>
+      <button type="button" id="test" class="ghost">Testar</button>
       <button type="submit" id="save" class="primary">Salvar</button>
     </div>
   </form>
@@ -68,6 +74,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script src="tracker.js"></script>
+<script src="local.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
