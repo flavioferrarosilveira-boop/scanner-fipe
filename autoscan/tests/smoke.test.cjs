@@ -12,7 +12,7 @@ function el(id){
   addEventListener(t,f){(this.listeners[t]??=[]).push(f)},
   fire(t){return Promise.all((this.listeners[t]||[]).map(f=>f({target:this})))},
   replaceChildren(...x){this.children=x},append(...x){this.children.push(...x)},
-  add(o){this.children.push(o)},setAttribute(){},removeAttribute(){},remove(){},pause(){},
+  add(o){this.children.push(o)},setAttribute(){},removeAttribute(){},remove(){},click(){},pause(){},
   play(){return Promise.resolve()},getContext(){return ctx}};
 }
 const ctx={setTransform(){},clearRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},
