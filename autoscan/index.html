@@ -195,7 +195,7 @@ async function runLoop(token){
 }
 $("start").addEventListener("click",startCamera);
 $("stop").addEventListener("click",stopCamera);
-$("flip").addEventListener("click",()=>{state.face=state.face==="environment"?"user":"environment";startCamera()});
+$("flip").addEventListener("click",()=>{state.face=state.face==="environment"?"user":"environment";stopCamera();startCamera()});
 $("line").addEventListener("input",e=>{state.line=Number(e.target.value)/100;$("lineValue").textContent=e.target.value+"%";draw(state.photoMode?[]:state.tracks.map(t=>({box:t.box,type:t.type,counted:t.counted})),state.photoMode?photo:video)});
 $("imageInput").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
