@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07141f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AutoScan AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Conte carros, motos, ônibus e caminhões pela câmera do celular. Consulte valores FIPE por modelo e ano.">
+<title>AutoScan AI | Contador de veículos</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#07141f;--surface:#102334;--surface2:#172e40;--stroke:#2b4558;--text:#edf8ff;--muted:#a7becd;--aqua:#39e1c4;--warn:#ffc87b;--radius:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#102b3d 0%,var(--bg) 42%);color:var(--text);min-height:100dvh}button,select,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.container{max-width:920px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 15px calc(25px + env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:11px}.brand-logo{font-size:24px;display:grid;place-items:center;width:45px;height:45px;background:#1a5a5b;border:1px solid #3aa39c;border-radius:14px}.brand strong{display:block;font-size:21px;letter-spacing:-.7px}.brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.5px}.tag{color:var(--aqua);background:#10392f;border:1px solid #276e58;padding:7px 9px;font-size:11px;font-weight:700;border-radius:30px;white-space:nowrap}
+.hero{background:linear-gradient(120deg,#143849,#142837);border:1px solid #37647a;border-radius:var(--radius);padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.hero small{color:var(--muted);font-weight:700;letter-spacing:.9px}.hero .number{font-size:clamp(52px,15vw,86px);font-weight:850;color:var(--aqua);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-3px;margin:5px 0}.hero p{margin:0;color:#bad1dd;font-size:12px}.hero .round{font-size:32px;opacity:.8}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.metric{border-radius:15px;background:var(--surface);border:1px solid var(--stroke);padding:13px 8px;text-align:center}.metric .symbol{display:block;font-size:19px}.metric .value{font-size:30px;font-weight:750;display:block;margin:4px 0 1px;font-variant-numeric:tabular-nums}.metric .name{font-size:11px;color:var(--muted)}
+.frame{border-radius:var(--radius);background:#02080b;overflow:hidden;border:1px solid #416075;position:relative;aspect-ratio:4/3;max-height:60vh;min-height:220px}.frame video,.frame img,.frame canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.frame canvas{pointer-events:none}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:11px;padding:30px;color:#d4e6f0;background:radial-gradient(ellipse at 50% 40%,#173c4b,#031017 70%)}.placeholder .picture{font-size:52px}.placeholder b{font-size:18px}.placeholder span{font-size:13px;line-height:1.6;color:var(--muted)}.live{position:absolute;top:12px;left:12px;padding:7px 11px;font-size:11px;font-weight:750;border-radius:20px;background:#092629d9;border:1px solid #349d92;color:#6efce0}.notice{font-size:12px;line-height:1.5;color:var(--muted);min-height:20px;margin:9px 2px 12px}.notice.error{color:#ffd19c}
+.controls{display:grid;grid-template-columns:1fr 1fr 50px;gap:9px;margin-bottom:10px}.btn{min-height:52px;border-radius:13px;font-weight:800;font-size:15px;background:#1b3346;color:var(--text);border:1px solid #34556c;padding:10px}.btn-primary{color:#062b29;background:linear-gradient(120deg,#50ebce,#55cee6);border:0;font-size:17px}.btn-sub{background:#233d52}.btn:active{transform:scale(.985)}.hidden{display:none!important}
+.adjust{background:var(--surface);border-radius:15px;border:1px solid var(--stroke);padding:12px 15px;margin-bottom:12px;display:flex;align-items:center;gap:12px}.adjust label{font-size:12px;color:var(--muted);white-space:nowrap}.adjust input{width:100%;accent-color:var(--aqua)}.adjust output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--aqua)}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:2px 3px 17px}
+details{border:1px solid var(--stroke);background:var(--surface);border-radius:16px;margin:12px 0;overflow:hidden}summary{list-style:none;padding:17px 15px;font-size:15px;font-weight:760;cursor:pointer;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:var(--aqua)}details[open] summary:after{content:"−"}.inside{padding:2px 15px 17px}.inside p{font-size:12px;line-height:1.6;color:var(--muted);margin:4px 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field select{background:#071a27;color:var(--text);border:1px solid #3a5b6d;border-radius:10px;padding:11px;width:100%;min-width:0}.full{grid-column:1/-1}.inside .btn{margin-top:11px;width:100%}.result{font-size:13px;color:#b7d2df;background:#071b25;border:1px solid #325166;border-radius:11px;margin-top:12px;padding:11px;line-height:1.55}.result strong{display:block;color:var(--aqua);font-size:26px;padding:4px 0}
+.history{margin:10px 0}.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.history-head strong{font-size:14px}.small-btn{color:#c4e5ec;background:#20394b;border:1px solid #3a6178;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}.small-btn.danger{color:#ffc0be;background:#3a232d;border-color:#644450}.events{list-style:none;margin:9px 0;padding:0;max-height:240px;overflow:auto}.events li{padding:10px 3px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #294153;font-size:12px}.events li span{color:var(--muted)}footer{font-size:11px;line-height:1.6;color:var(--muted);margin-top:20px}footer a{color:#68e7da}.fipe-link{display:inline-block;margin-top:10px;color:#73ece0;font-weight:730}
+@media(min-width:660px){.frame{aspect-ratio:16/9}.controls{grid-template-columns:2fr 1fr 60px}.container{padding-inline:24px}}@media(max-width:360px){.metrics{gap:5px}.metric{padding:11px 4px}.metric .value{font-size:24px}.metric .name{font-size:10px}.btn{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="brand"><div class="brand-logo" aria-hidden="true">🚘</div><div><strong>AutoScan AI</strong><span>CONTADOR INTELIGENTE</span></div></div><span class="tag" id="state">● PRONTO</span></header>
+<section class="hero" aria-label="Total de veículos contados"><div><small>VEÍCULOS CONTADOS</small><div class="number" id="total">0</div><p>Passagens pela linha verde</p></div><div class="round" aria-hidden="true">◎</div></section>
+<section class="metrics" aria-label="Contagem por tipo">
+<div class="metric"><span class="symbol">🚗</span><span class="value" id="ncar">0</span><span class="name">Carros</span></div>
+<div class="metric"><span class="symbol">🏍️</span><span class="value" id="nmotorcycle">0</span><span class="name">Motos</span></div>
+<div class="metric"><span class="symbol">🚌</span><span class="value" id="nbus">0</span><span class="name">Ônibus</span></div>
+<div class="metric"><span class="symbol">🚚</span><span class="value" id="ntruck">0</span><span class="name">Caminhões</span></div>
+</section>
+<div class="frame" id="frame">
+ <video id="video" playsinline muted autoplay></video>
+ <img id="photo" hidden alt="Foto para analisar veículos">
+ <canvas id="drawing" aria-hidden="true"></canvas>
+ <div id="placeholder" class="placeholder"><span class="picture">📷</span><b>Pronto para contar</b><span>Toque em LIGAR CÂMERA e aponte para a rua.<br>Os carros devem cruzar a linha verde.</span></div>
+ <div id="live" class="live hidden">● CÂMERA AO VIVO</div>
+</div>
+<p class="notice" id="status" role="status" aria-live="polite">A câmera precisa de permissão do Safari. A detecção é executada no próprio celular.</p>
+<div class="controls">
+ <button class="btn btn-primary" id="start">◉ LIGAR CÂMERA</button>
+ <button class="btn btn-sub" id="stop" disabled>■ PARAR</button>
+ <button class="btn" id="flip" title="Trocar câmera" aria-label="Trocar câmera" disabled>⇄</button>
+</div>
+<div class="adjust"><label for="line">Posição da linha</label><input type="range" id="line" min="20" max="80" value="50"><output id="lineValue">50%</output></div>
+<p class="hint">Deixe o celular parado e enquadre os veículos passando de lado. O contador só aumenta quando um veículo atravessa a linha; apontar para carros estacionados não acrescenta passagens.</p>
+<details><summary>📷 Testar com uma foto</summary><div class="inside"><p>Mostra quantos veículos aparecem em uma foto. Uma foto não contabiliza passagens.</p><label class="btn btn-sub" style="display:block;text-align:center" for="imageInput">Escolher ou tirar foto</label><input type="file" id="imageInput" accept="image/*" style="display:none"><div id="photoResult" class="result" hidden></div></div></details>
+<details id="fipePanel"><summary>💰 Consultar preço FIPE</summary><div class="inside"><p>Preço de referência por marca, versão e ano. Não é possível determinar automaticamente o preço exato apenas pela imagem do carro.</p><div class="fields">
+<div class="field"><label for="vehicleType">Categoria</label><select id="vehicleType"><option value="cars">Carro</option><option value="motorcycles">Moto</option><option value="trucks">Caminhão</option></select></div>
+<div class="field"><label for="brand">Marca</label><select id="brand"><option value="">Carregando...</option></select></div>
+<div class="field full"><label for="model">Modelo / versão</label><select id="model" disabled><option value="">Selecione a marca</option></select></div>
+<div class="field full"><label for="year">Ano / combustível</label><select id="year" disabled><option value="">Selecione o modelo</option></select></div>
+</div><button id="fipeButton" class="btn btn-primary" disabled>Ver preço FIPE</button><div class="result" id="price" role="status">A consulta depende da disponibilidade da API FIPE Parallelum.</div><a class="fipe-link" href="../">Abrir Scanner FIPE completo →</a></div></details>
+<section class="history"><div class="history-head"><strong>ÚLTIMAS PASSAGENS</strong><div><button class="small-btn" id="export">↓ CSV</button> <button class="small-btn danger" id="reset">Zerar</button></div></div><ul class="events" id="events"><li><span>Nenhuma passagem registrada nesta sessão.</span></li></ul></section>
+<footer>AutoScan AI · Contagem automática por TensorFlow.js COCO-SSD no próprio navegador, sem enviar vídeo a servidores. A identificação automática de marca e modelo requer um modelo adicional ou serviço de IA; a contagem básica não depende disso. Estimativas sujeitas a falhas em congestionamento, pouca luz e oclusões.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js" defer></script>
+<script>
+"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const valid=new Set(["car","motorcycle","bus","truck"]);
+const labels={car:"Carro",motorcycle:"Moto",bus:"Ônibus",truck:"Caminhão"};
+const icons={car:"🚗",motorcycle:"🏍️",bus:"🚌",truck:"🚚"};
+const video=$("video"),photo=$("photo"),frame=$("frame"),canvas=$("drawing"),ctx=canvas.getContext("2d");
+const state={running:false,stream:null,face:"environment",model:null,modelLoading:null,tracks:[],nextId:1,token:0,counts:{car:0,motorcycle:0,bus:0,truck:0},events:[],line:.5,lastDetect:0,photoMode:false};
+try{let saved=JSON.parse(localStorage.getItem("autoscan-session-v1")||"null");if(saved && saved.counts){for(const key of valid)state.counts[key]=Math.max(0,Number(saved.counts[key])||0);state.events=Array.isArray(saved.events)?saved.events.slice(0,250):[]}}catch(e){}
+function save(){try{localStorage.setItem("autoscan-session-v1",JSON.stringify({counts:state.counts,events:state.events.slice(0,250)}))}catch(e){}}
+function showStatus(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error)}
+function badge(text){$("state").textContent=text}
+function updateUI(){
+ $("total").textContent=Object.values(state.counts).reduce((a,b)=>a+b,0);
+ for(const type of valid)$("n"+type).textContent=state.counts[type];
+ $("events").replaceChildren();
+ if(!state.events.length){let li=document.createElement("li");li.textContent="Nenhuma passagem registrada nesta sessão.";$("events").append(li);return}
+ for(const event of state.events.slice(0,20)){
+   let li=document.createElement("li"),a=document.createElement("b"),b=document.createElement("span");
+   a.textContent=icons[event.type]+" "+labels[event.type];b.textContent=new Date(event.time).toLocaleTimeString("pt-BR");li.append(a,b);$("events").append(li);
+ }
+}
+function record(type){state.counts[type]++;state.events.unshift({type,time:new Date().toISOString()});state.events=state.events.slice(0,250);save();updateUI()}
+function fit(){
+ const width=frame.clientWidth,height=frame.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);return{width,height}
+}
+function scaleFor(source,w,h){const sw=source.videoWidth||source.naturalWidth||source.width||1,sh=source.videoHeight||source.naturalHeight||source.height||1;const k=Math.max(w/sw,h/sh);return{k,offX:(w-sw*k)/2,offY:(h-sh*k)/2,sw,sh}}
+function draw(items=[],source=video){
+ const {width:w,height:h}=fit();ctx.clearRect(0,0,w,h);
+ if(state.running&&!state.photoMode){let x=w*state.line;ctx.strokeStyle="#46f3a5";ctx.lineWidth=3;ctx.setLineDash([11,7]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#003d32";ctx.fillRect(Math.max(0,x-65),0,130,27);ctx.fillStyle="#a6ffe1";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText("CONTAGEM",x,18)}
+ const t=scaleFor(source,w,h);
+ for(const it of items){
+  const b=it.bbox||it.box;const x=b[0]*t.k+t.offX,y=b[1]*t.k+t.offY,bw=b[2]*t.k,bh=b[3]*t.k;
+  ctx.lineWidth=2;ctx.strokeStyle="#37e5dd";ctx.strokeRect(x,y,bw,bh);
+  let text=(icons[it.class||it.type]||"🚗")+" "+(labels[it.class||it.type]||"Veículo")+(it.counted?" ✓":"");
+  ctx.font="bold 12px system-ui";const tw=ctx.measureText(text).width+12;
+  ctx.fillStyle="#053744";ctx.fillRect(x,Math.max(0,y-25),tw,24);ctx.fillStyle="#dcffff";ctx.textAlign="left";ctx.fillText(text,x+6,Math.max(16,y-8));
+ }
+}
+function setControls(){ $("start").disabled=state.running;$("stop").disabled=!state.running;$("flip").disabled=!state.running;$("live").classList.toggle("hidden",!state.running);$("placeholder").classList.toggle("hidden",state.running||state.photoMode)}
+async function ensureDetector(){
+ if(state.model)return state.model;
+ if(state.modelLoading)return state.modelLoading;
+ state.modelLoading=(async()=>{
+   badge("● CARREGANDO IA");showStatus("Carregando detector de veículos. Precisa de internet na primeira utilização...");
+   let tries=0;
+   while((!window.cocoSsd||!window.tf)&&tries++<30)await new Promise(r=>setTimeout(r,350));
+   if(!window.cocoSsd||!window.tf)throw Error("Não foi possível carregar a IA. Verifique sua internet e recarregue a página.");
+   return await cocoSsd.load({base:"lite_mobilenet_v2"});
+ })();
+ try{state.model=await state.modelLoading;return state.model}catch(e){state.modelLoading=null;throw e}
+}
+function stopCamera(){
+ state.running=false;state.token++;
+ if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}
+ video.pause();video.srcObject=null;state.tracks=[];state.lastDetect=0;
+ setControls();if(!state.photoMode){badge("● PRONTO");showStatus("Câmera desligada. Toque em LIGAR CÂMERA para continuar.");draw()}
+}
+async function startCamera(){
+ if(state.running)return;
+ stopCamera();state.photoMode=false;photo.hidden=true;photo.removeAttribute("src");video.hidden=false;
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){showStatus("A câmera exige abrir este site por HTTPS no Safari. Não abra um arquivo HTML pelo app Arquivos.",true);return}
+ let stream;
+ try{
+  badge("● ABRINDO CÂMERA");showStatus("Solicitando permissão para usar a câmera...");
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:state.face},width:{ideal:960},height:{ideal:540},frameRate:{ideal:20,max:30}}});
+  state.stream=stream;video.srcObject=stream;
+  await video.play();
+  state.running=true;state.photoMode=false;state.tracks=[];state.nextId=1;state.token++;
+  setControls();draw();badge("● LIGADA");
+  await ensureDetector();
+  if(!state.running)return;
+  badge("● CONTANDO");showStatus("Detecção ativa. Posicione a linha verde no trajeto dos veículos.");
+  runLoop(state.token);
+ }catch(error){
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stopCamera();badge("● ERRO");
+  if(error.name==="NotAllowedError"||error.name==="PermissionDeniedError")showStatus("Câmera bloqueada. No Safari, permita o uso da câmera nas configurações deste site.",true);
+  else if(error.name==="NotFoundError")showStatus("Este aparelho não tem câmera disponível.",true);
+  else showStatus(error.message||"Falha ao iniciar câmera ou detector. Verifique internet e permissões.",true);
+ }
+}
+function distance(a,b){const ax=a.box[0]+a.box[2]/2,ay=a.box[1]+a.box[3]/2,bx=b.bbox[0]+b.bbox[2]/2,by=b.bbox[1]+b.bbox[3]/2;return Math.hypot(ax-bx,ay-by)}
+function updateTracks(detections){
+ const now=performance.now(),assigned=new Set();
+ for(const track of state.tracks){
+  let best=-1,bestScore=Infinity;
+  for(let i=0;i<detections.length;i++){
+   let d=detections[i];if(assigned.has(i)||d.class!==track.type)continue;
+   let dist=distance(track,d),lim=Math.max(65,Math.min(230,Math.max(track.box[2],track.box[3])*1.5));
+   if(dist<lim&&dist<bestScore){bestScore=dist;best=i}
+  }
+  if(best<0)continue;
+  const d=detections[best];assigned.add(best);
+  track.box=d.bbox.slice();track.lastSeen=now;track.hits++;
+  const center=d.bbox[0]+d.bbox[2]/2;
+  const {width}=fit(),trans=scaleFor(video,frame.clientWidth,frame.clientHeight);
+  const lineInVideo=(width*state.line-trans.offX)/trans.k;
+  const hysteresis=Math.max(9,trans.sw*.02);
+  let side=center<lineInVideo-hysteresis?-1:center>lineInVideo+hysteresis?1:0;
+  if(side!==0){
+   if(track.side!==0&&side!==track.side&&!track.counted&&track.hits>=2){track.counted=true;record(track.type)}
+   track.side=side;
+  }
+ }
+ for(let i=0;i<detections.length;i++){
+  if(assigned.has(i))continue;
+  const d=detections[i];
+  const t=scaleFor(video,frame.clientWidth,frame.clientHeight);
+  const center=d.bbox[0]+d.bbox[2]/2,line=(frame.clientWidth*state.line-t.offX)/t.k,hysteresis=Math.max(9,t.sw*.02);
+  state.tracks.push({id:state.nextId++,type:d.class,box:d.bbox.slice(),hits:1,lastSeen:now,side:center<line-hysteresis?-1:center>line+hysteresis?1:0,counted:false});
+ }
+ state.tracks=state.tracks.filter(t=>now-t.lastSeen<1400);
+}
+async function runLoop(token){
+ while(state.running&&token===state.token){
+  try{
+   if(video.readyState>=2&&video.videoWidth){
+    let predictions=await state.model.detect(video,15,Number(.48));
+    if(!state.running||token!==state.token)break;
+    const filtered=predictions.filter(p=>valid.has(p.class)&&p.score>=.48);
+    updateTracks(filtered);draw(state.tracks.filter(t=>performance.now()-t.lastSeen<600).map(t=>({box:t.box,type:t.type,counted:t.counted})));
+    state.lastDetect=performance.now();
+   }
+  }catch(error){showStatus("Erro na detecção: "+error.message,true);badge("● ERRO");stopCamera();break}
+  await new Promise(r=>setTimeout(r,200));
+ }
+}
+$("start").addEventListener("click",startCamera);
+$("stop").addEventListener("click",stopCamera);
+$("flip").addEventListener("click",()=>{state.face=state.face==="environment"?"user":"environment";startCamera()});
+$("line").addEventListener("input",e=>{state.line=Number(e.target.value)/100;$("lineValue").textContent=e.target.value+"%";draw(state.photoMode?[]:state.tracks.map(t=>({box:t.box,type:t.type,counted:t.counted})),state.photoMode?photo:video)});
+$("imageInput").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ stopCamera();state.photoMode=true;video.hidden=true;photo.hidden=false;
+ const src=URL.createObjectURL(file);photo.onload=async()=>{
+  URL.revokeObjectURL(src);setControls();try{
+   const model=await ensureDetector();const ps=(await model.detect(photo,20,.48)).filter(p=>valid.has(p.class)&&p.score>=.48);
+   draw(ps,photo);const types={car:0,motorcycle:0,bus:0,truck:0};ps.forEach(p=>types[p.class]++);
+   $("photoResult").hidden=false;$("photoResult").textContent=ps.length+" veículo(s) na foto · "+Object.entries(types).map(([k,v])=>labels[k]+": "+v).join(" · ")+". Foto não conta passagens.";
+   badge("● FOTO");showStatus("Foto analisada. Toque em LIGAR CÂMERA para voltar à contagem.");
+  }catch(err){showStatus("Não foi possível analisar a foto: "+err.message,true)}
+ };
+ photo.src=src;$("placeholder").classList.add("hidden");
+});
+$("export").addEventListener("click",()=>{
+ if(!state.events.length){showStatus("Não há passagens para exportar.");return}
+ const rows=[["data_hora","categoria"],...state.events.map(e=>[e.time,labels[e.type]])];
+ const content="\uFEFF"+rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(";")).join("\r\n");
+ const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8;"}));
+ const a=document.createElement("a");a.href=url;a.download="autoscan-veiculos.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+});
+$("reset").addEventListener("click",()=>{if(!confirm("Zerar a contagem e apagar o histórico salvo neste celular?"))return;for(const k of valid)state.counts[k]=0;state.events=[];save();updateUI();showStatus("Contagem zerada. Os próximos veículos serão registrados normalmente.")});
+window.addEventListener("pagehide",stopCamera);
+window.addEventListener("resize",()=>draw(state.photoMode?[]:state.tracks.map(t=>({box:t.box,type:t.type,counted:t.counted})),state.photoMode?photo:video));
+updateUI();
+const BASE="https://parallelum.com.br/fipe/api/v2";
+const type=$("vehicleType"),brand=$("brand"),model=$("model"),year=$("year"),price=$("price"),fipeButton=$("fipeButton");
+function fill(select,list,hint){select.replaceChildren();let opt=new Option(hint,"");select.add(opt);for(const x of list)select.add(new Option(x.name,String(x.code)));select.disabled=!list.length}
+async function getJSON(url){const response=await fetch(url,{headers:{accept:"application/json"}});if(!response.ok)throw Error("Serviço FIPE indisponível ("+response.status+").");return await response.json()}
+async function brands(){
+ fill(brand,[],"Carregando marcas...");fill(model,[],"Selecione uma marca");fill(year,[],"Selecione um modelo");fipeButton.disabled=true;
+ try{const data=await getJSON(BASE+"/"+type.value+"/brands");fill(brand,data,"Selecione a marca")}catch(e){fill(brand,[],"Serviço indisponível");price.textContent="A consulta FIPE não está disponível agora. "+e.message}
+}
+async function models(){
+ fill(model,[],"Carregando modelos...");fill(year,[],"Selecione um modelo");fipeButton.disabled=true;
+ if(!brand.value)return;
+ try{const data=await getJSON(BASE+"/"+type.value+"/brands/"+encodeURIComponent(brand.value)+"/models");fill(model,data,"Selecione o modelo")}catch(e){fill(model,[],"Não foi possível carregar");price.textContent=e.message}
+}
+async function years(){
+ fill(year,[],"Carregando anos...");fipeButton.disabled=true;
+ if(!model.value)return;
+ try{const data=await getJSON(BASE+"/"+type.value+"/brands/"+encodeURIComponent(brand.value)+"/models/"+encodeURIComponent(model.value)+"/years");fill(year,data,"Selecione o ano")}catch(e){fill(year,[],"Não foi possível carregar");price.textContent=e.message}
+}
+type.addEventListener("change",brands);brand.addEventListener("change",models);model.addEventListener("change",years);
+year.addEventListener("change",()=>{fipeButton.disabled=!year.value});
+fipeButton.addEventListener("click",async()=>{
+ if(!brand.value||!model.value||!year.value)return;
+ fipeButton.disabled=true;price.textContent="Consultando valor de referência...";
+ try{
+  let data=await getJSON(BASE+"/"+type.value+"/brands/"+encodeURIComponent(brand.value)+"/models/"+encodeURIComponent(model.value)+"/years/"+encodeURIComponent(year.value));
+  price.replaceChildren();let a=document.createElement("div"),b=document.createElement("strong"),c=document.createElement("div");
+  a.textContent=data.brand+" — "+data.model;b.textContent=data.price||"Sem valor";c.textContent="Ano: "+(data.modelYear||year.selectedOptions[0].text)+" · Referência: "+(data.referenceMonth||"não informada")+(data.codeFipe?" · Código FIPE: "+data.codeFipe:"");
+  price.append(a,b,c);
+ }catch(e){price.textContent="Não foi possível consultar: "+e.message}finally{fipeButton.disabled=false}
+});
+brands();
+})();
+</script>
+</body>
+</html>
