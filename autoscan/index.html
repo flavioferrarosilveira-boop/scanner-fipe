@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#07141f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AutoScan AI">
+<meta name="app-version" content="2.1">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Conte carros, motos, ônibus e caminhões pela câmera do celular. Consulte valores FIPE por modelo e ano.">
-<title>AutoScan AI | Contador de veículos</title>
+<title>AutoScan AI v2 | Contador de veículos</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <style>
@@ -23,12 +24,21 @@
 details{border:1px solid var(--stroke);background:var(--surface);border-radius:16px;margin:12px 0;overflow:hidden}summary{list-style:none;padding:17px 15px;font-size:15px;font-weight:760;cursor:pointer;display:flex;align-items:center;justify-content:space-between}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;color:var(--aqua)}details[open] summary:after{content:"−"}.inside{padding:2px 15px 17px}.inside p{font-size:12px;line-height:1.6;color:var(--muted);margin:4px 0 13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field select{background:#071a27;color:var(--text);border:1px solid #3a5b6d;border-radius:10px;padding:11px;width:100%;min-width:0}.full{grid-column:1/-1}.inside .btn{margin-top:11px;width:100%}.result{font-size:13px;color:#b7d2df;background:#071b25;border:1px solid #325166;border-radius:11px;margin-top:12px;padding:11px;line-height:1.55}.result strong{display:block;color:var(--aqua);font-size:26px;padding:4px 0}
 .history{margin:10px 0}.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.history-head strong{font-size:14px}.small-btn{color:#c4e5ec;background:#20394b;border:1px solid #3a6178;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}.small-btn.danger{color:#ffc0be;background:#3a232d;border-color:#644450}.events{list-style:none;margin:9px 0;padding:0;max-height:240px;overflow:auto}.events li{padding:10px 3px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #294153;font-size:12px}.events li span{color:var(--muted)}footer{font-size:11px;line-height:1.6;color:var(--muted);margin-top:20px}footer a{color:#68e7da}.fipe-link{display:inline-block;margin-top:10px;color:#73ece0;font-weight:730}
 @media(min-width:660px){.frame{aspect-ratio:16/9}.controls{grid-template-columns:2fr 1fr 60px}.container{padding-inline:24px}}@media(max-width:360px){.metrics{gap:5px}.metric{padding:11px 4px}.metric .value{font-size:24px}.metric .name{font-size:10px}.btn{font-size:13px}}
+.modebar{background:#0e2936;border:1px solid #39727b;border-radius:16px;padding:12px 13px;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:center}
+.modebar label{font-size:12px;display:block;color:#b8d6dc;margin-bottom:5px;font-weight:730}
+.modebar select{width:100%;border:1px solid #537788;background:#071e2d;color:#ecf9ff;border-radius:10px;padding:11px;font-size:13px}
+.liveinfo{background:#071d27;border:1px solid #365365;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;font-size:12px;color:#c4e4eb}
+.liveinfo strong{font-size:19px;color:#5ce9cc;font-variant-numeric:tabular-nums}
+.manual-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 2px;color:#a8c5d4;font-size:12px}
+.manual-row button{border-radius:12px;padding:10px 14px;color:#102d2c;background:#65dec8;font-weight:800;font-size:13px}
+.debug{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;background:#071720;border-radius:10px;padding:11px;color:#c5e1ea;min-height:60px}
+@media(max-width:375px){.modebar{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr 44px}}
 </style>
 </head>
 <body>
 <div class="container">
 <header><div class="brand"><div class="brand-logo" aria-hidden="true">🚘</div><div><strong>AutoScan AI</strong><span>CONTADOR INTELIGENTE</span></div></div><span class="tag" id="state">● PRONTO</span></header>
-<section class="hero" aria-label="Total de veículos contados"><div><small>VEÍCULOS CONTADOS</small><div class="number" id="total">0</div><p>Passagens pela linha verde</p></div><div class="round" aria-hidden="true">◎</div></section>
+<section class="hero" aria-label="Total de veículos contados"><div><small>VEÍCULOS CONTADOS</small><div class="number" id="total">0</div><p id="countExplanation">Veículos novos reconhecidos na câmera</p></div><div class="round" aria-hidden="true">◎</div></section>
 <section class="metrics" aria-label="Contagem por tipo">
 <div class="metric"><span class="symbol">🚗</span><span class="value" id="ncar">0</span><span class="name">Carros</span></div>
 <div class="metric"><span class="symbol">🏍️</span><span class="value" id="nmotorcycle">0</span><span class="name">Motos</span></div>
@@ -48,8 +58,12 @@ details{border:1px solid var(--stroke);background:var(--surface);border-radius:1
  <button class="btn btn-sub" id="stop" disabled>■ PARAR</button>
  <button class="btn" id="flip" title="Trocar câmera" aria-label="Trocar câmera" disabled>⇄</button>
 </div>
-<div class="adjust"><label for="line">Posição da linha</label><input type="range" id="line" min="20" max="80" value="50"><output id="lineValue">50%</output></div>
-<p class="hint">Deixe o celular parado e enquadre os veículos passando de lado. O contador só aumenta quando um veículo atravessa a linha; apontar para carros estacionados não acrescenta passagens.</p>
+<div class="modebar"><div><label for="countMode">Como contar</label><select id="countMode"><option value="appear">Ao aparecer na câmera (mais fácil)</option><option value="crossing">Ao cruzar a linha (tráfego)</option></select></div><div><label for="sensitivity">Sensibilidade</label><select id="sensitivity"><option value="0.28">Alta — carros distantes</option><option value="0.38">Normal</option><option value="0.52">Baixa — menos falsos positivos</option></select></div></div>
+<div class="liveinfo"><span>Veículos reconhecidos <small>(agora)</small></span><strong id="detectedNow">0</strong><span id="inference" style="text-align:right">IA desligada</span></div>
+<div class="adjust hidden" id="lineOptions"><label for="line">Posição da linha</label><input type="range" id="line" min="15" max="85" value="50"><output id="lineValue">50%</output></div>
+<p class="hint" id="guidance">Modo fácil: cada carro detectado de forma estável conta uma vez. Deixe o celular parado e enquadre bem os veículos. O algoritmo tenta evitar contagens duplicadas.</p>
+<div class="manual-row"><span>Carro não foi reconhecido?</span><button id="manual" type="button">+1 carro manual</button></div>
+<details><summary>🛠 Diagnóstico da câmera e da IA</summary><div class="inside"><p id="diagnostic" class="debug">Pronto para iniciar o teste.</p><button class="btn btn-sub" id="check" type="button">Atualizar diagnóstico</button></div></details>
 <details><summary>📷 Testar com uma foto</summary><div class="inside"><p>Mostra quantos veículos aparecem em uma foto. Uma foto não contabiliza passagens.</p><label class="btn btn-sub" style="display:block;text-align:center" for="imageInput">Escolher ou tirar foto</label><input type="file" id="imageInput" accept="image/*" style="display:none"><div id="photoResult" class="result" hidden></div></div></details>
 <details id="fipePanel"><summary>💰 Consultar preço FIPE</summary><div class="inside"><p>Preço de referência por marca, versão e ano. Não é possível determinar automaticamente o preço exato apenas pela imagem do carro.</p><div class="fields">
 <div class="field"><label for="vehicleType">Categoria</label><select id="vehicleType"><option value="cars">Carro</option><option value="motorcycles">Moto</option><option value="trucks">Caminhão</option></select></div>
@@ -70,7 +84,7 @@ const valid=new Set(["car","motorcycle","bus","truck"]);
 const labels={car:"Carro",motorcycle:"Moto",bus:"Ônibus",truck:"Caminhão"};
 const icons={car:"🚗",motorcycle:"🏍️",bus:"🚌",truck:"🚚"};
 const video=$("video"),photo=$("photo"),frame=$("frame"),canvas=$("drawing"),ctx=canvas.getContext("2d");
-const state={running:false,stream:null,face:"environment",model:null,modelLoading:null,tracks:[],nextId:1,token:0,counts:{car:0,motorcycle:0,bus:0,truck:0},events:[],line:.5,lastDetect:0,photoMode:false};
+const state={running:false,stream:null,face:"environment",model:null,modelLoading:null,tracks:[],nextId:1,token:0,counts:{car:0,motorcycle:0,bus:0,truck:0},events:[],line:.5,lastDetect:0,photoMode:false,countMode:"appear",confidence:.28,recent:[],frameIndex:0,predictions:0,error:"",cameraReady:false};
 try{let saved=JSON.parse(localStorage.getItem("autoscan-session-v1")||"null");if(saved && saved.counts){for(const key of valid)state.counts[key]=Math.max(0,Number(saved.counts[key])||0);state.events=Array.isArray(saved.events)?saved.events.slice(0,250):[]}}catch(e){}
 function save(){try{localStorage.setItem("autoscan-session-v1",JSON.stringify({counts:state.counts,events:state.events.slice(0,250)}))}catch(e){}}
 function showStatus(message,error=false){$("status").textContent=message;$("status").classList.toggle("error",error)}
@@ -85,7 +99,7 @@ function updateUI(){
    a.textContent=icons[event.type]+" "+labels[event.type];b.textContent=new Date(event.time).toLocaleTimeString("pt-BR");li.append(a,b);$("events").append(li);
  }
 }
-function record(type){state.counts[type]++;state.events.unshift({type,time:new Date().toISOString()});state.events=state.events.slice(0,250);save();updateUI()}
+function record(type,origin="automatico"){state.counts[type]++;state.events.unshift({type,time:new Date().toISOString(),origin});state.events=state.events.slice(0,250);save();updateUI()}
 function fit(){
  const width=frame.clientWidth,height=frame.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
  if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
@@ -94,7 +108,7 @@ function fit(){
 function scaleFor(source,w,h){const sw=source.videoWidth||source.naturalWidth||source.width||1,sh=source.videoHeight||source.naturalHeight||source.height||1;const k=Math.max(w/sw,h/sh);return{k,offX:(w-sw*k)/2,offY:(h-sh*k)/2,sw,sh}}
 function draw(items=[],source=video){
  const {width:w,height:h}=fit();ctx.clearRect(0,0,w,h);
- if(state.running&&!state.photoMode){let x=w*state.line;ctx.strokeStyle="#46f3a5";ctx.lineWidth=3;ctx.setLineDash([11,7]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#003d32";ctx.fillRect(Math.max(0,x-65),0,130,27);ctx.fillStyle="#a6ffe1";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText("CONTAGEM",x,18)}
+ if(state.running&&!state.photoMode&&state.countMode==="crossing"){let x=w*state.line;ctx.strokeStyle="#46f3a5";ctx.lineWidth=3;ctx.setLineDash([11,7]);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#003d32";ctx.fillRect(Math.max(0,x-65),0,130,27);ctx.fillStyle="#a6ffe1";ctx.font="bold 12px system-ui";ctx.textAlign="center";ctx.fillText("CONTAGEM",x,18)}
  const t=scaleFor(source,w,h);
  for(const it of items){
   const b=it.bbox||it.box;const x=b[0]*t.k+t.offX,y=b[1]*t.k+t.offY,bw=b[2]*t.k,bh=b[3]*t.k;
@@ -109,19 +123,50 @@ async function ensureDetector(){
  if(state.model)return state.model;
  if(state.modelLoading)return state.modelLoading;
  state.modelLoading=(async()=>{
-   badge("● CARREGANDO IA");showStatus("Carregando detector de veículos. Precisa de internet na primeira utilização...");
-   let tries=0;
-   while((!window.cocoSsd||!window.tf)&&tries++<30)await new Promise(r=>setTimeout(r,350));
-   if(!window.cocoSsd||!window.tf)throw Error("Não foi possível carregar a IA. Verifique sua internet e recarregue a página.");
-   return await cocoSsd.load({base:"lite_mobilenet_v2"});
+  badge("● CARREGANDO IA");showStatus("Preparando inteligência artificial. A primeira abertura requer internet...");
+  $("inference").textContent="Carregando IA";
+  const loadScript=src=>new Promise((resolve,reject)=>{
+   const script=document.createElement("script");script.src=src;script.async=true;
+   const timer=setTimeout(()=>{script.remove();reject(Error("Tempo esgotado ao baixar biblioteca"));},16000);
+   script.onload=()=>{clearTimeout(timer);resolve()};
+   script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error("Falha ao baixar biblioteca"))};
+   document.head.append(script);
+  });
+  const needed=async(key,urls)=>{
+   if(window[key])return;
+   for(let i=0;i<28&&!window[key];i++)await new Promise(r=>setTimeout(r,200));
+   if(window[key])return;
+   for(const url of urls){
+    try{await loadScript(url);if(window[key])return}catch(e){state.error=key+": "+e.message}
+   }
+   throw Error("Não foi possível carregar "+key+". Verifique internet, bloqueadores de conteúdo ou abra no Safari.");
+  };
+  await needed("tf",["https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js","https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"]);
+  await needed("cocoSsd",["https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js","https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"]);
+  try{await tf.ready()}catch(e){state.error="Backend inicial: "+e.message}
+  try{
+   const result=await cocoSsd.load({base:"lite_mobilenet_v2"});
+   $("inference").textContent="IA pronta";
+   return result;
+  }catch(firstError){
+   state.error="GPU: "+firstError.message;
+   showStatus("Tentando modo de compatibilidade...",false);
+   try{
+    await tf.setBackend("cpu");await tf.ready();
+    const result=await cocoSsd.load({base:"lite_mobilenet_v2"});
+    $("inference").textContent="IA modo compatível";
+    return result;
+   }catch(secondError){throw Error("A IA não iniciou: "+secondError.message)}
+  }
  })();
- try{state.model=await state.modelLoading;return state.model}catch(e){state.modelLoading=null;throw e}
+ try{state.model=await state.modelLoading;return state.model}
+ catch(e){state.error=e.message;state.modelLoading=null;$("inference").textContent="Falha IA";throw e}
 }
 function stopCamera(){
- state.running=false;state.token++;
+ state.running=false;state.token++;state.cameraReady=false;
  if(state.stream){state.stream.getTracks().forEach(t=>t.stop());state.stream=null}
  video.pause();video.srcObject=null;state.tracks=[];state.lastDetect=0;
- setControls();if(!state.photoMode){badge("● PRONTO");showStatus("Câmera desligada. Toque em LIGAR CÂMERA para continuar.");draw()}
+ setControls();$("detectedNow").textContent="0";if(!state.photoMode){badge("● PRONTO");showStatus("Câmera desligada. Toque em LIGAR CÂMERA para continuar.");draw()}
 }
 async function startCamera(){
  if(state.running)return;
@@ -132,9 +177,14 @@ async function startCamera(){
   badge("● ABRINDO CÂMERA");showStatus("Solicitando permissão para usar a câmera...");
   stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:state.face},width:{ideal:960},height:{ideal:540},frameRate:{ideal:20,max:30}}});
   state.stream=stream;video.srcObject=stream;
+  video.setAttribute("playsinline","");video.muted=true;
   await video.play();
-  state.running=true;state.photoMode=false;state.tracks=[];state.nextId=1;state.token++;
-  setControls();draw();badge("● LIGADA");
+  if(!video.videoWidth)await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error("A câmera abriu, mas não enviou imagens.")),8000);
+   video.addEventListener("loadedmetadata",()=>{clearTimeout(timer);resolve()},{once:true});
+  });
+  state.running=true;state.cameraReady=true;state.photoMode=false;state.tracks=[];state.recent=[];state.frameIndex=0;state.nextId=1;state.token++;
+  setControls();draw();badge("● LIGADA");$("inference").textContent="Aguardando IA";
   await ensureDetector();
   if(!state.running)return;
   badge("● CONTANDO");showStatus("Detecção ativa. Posicione a linha verde no trajeto dos veículos.");
@@ -147,56 +197,126 @@ async function startCamera(){
   else showStatus(error.message||"Falha ao iniciar câmera ou detector. Verifique internet e permissões.",true);
  }
 }
-function distance(a,b){const ax=a.box[0]+a.box[2]/2,ay=a.box[1]+a.box[3]/2,bx=b.bbox[0]+b.bbox[2]/2,by=b.bbox[1]+b.bbox[3]/2;return Math.hypot(ax-bx,ay-by)}
+function distance(a,b){
+ const ax=a.box[0]+a.box[2]/2,ay=a.box[1]+a.box[3]/2,bx=b.bbox[0]+b.bbox[2]/2,by=b.bbox[1]+b.bbox[3]/2;
+ return Math.hypot(ax-bx,ay-by)
+}
+function lineSide(box){
+ const t=scaleFor(video,frame.clientWidth,frame.clientHeight);
+ const pos=(frame.clientWidth*state.line-t.offX)/t.k;
+ const center=box[0]+box[2]/2,margin=Math.max(6,t.sw*.012);
+ return center<pos-margin?-1:center>pos+margin?1:0
+}
+function overlaps(a,b){
+ const x=Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]));
+ const y=Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+ const i=x*y,union=a[2]*a[3]+b[2]*b[3]-i;
+ return union>0?i/union:0
+}
+function newObjectShouldCount(track,now){
+ state.recent=state.recent.filter(x=>now-x.when<2300);
+ const close=state.recent.some(x=>x.type===track.type&&(overlaps(x.box,track.box)>.40||(
+  Math.hypot(x.box[0]+x.box[2]/2-track.box[0]-track.box[2]/2,x.box[1]+x.box[3]/2-track.box[1]-track.box[3]/2)<
+  .25*Math.max(x.box[2],x.box[3],track.box[2],track.box[3])
+ )));
+ if(close)return false;
+ state.recent.push({type:track.type,box:track.box.slice(),when:now});
+ return true;
+}
 function updateTracks(detections){
- const now=performance.now(),assigned=new Set();
- for(const track of state.tracks){
-  let best=-1,bestScore=Infinity;
-  for(let i=0;i<detections.length;i++){
-   let d=detections[i];if(assigned.has(i)||d.class!==track.type)continue;
-   let dist=distance(track,d),lim=Math.max(65,Math.min(230,Math.max(track.box[2],track.box[3])*1.5));
-   if(dist<lim&&dist<bestScore){bestScore=dist;best=i}
+ state.frameIndex++;
+ const now=performance.now(),matches=[];
+ for(let ti=0;ti<state.tracks.length;ti++){
+  const tr=state.tracks[ti];
+  for(let di=0;di<detections.length;di++){
+   const d=detections[di];if(tr.type!==d.class)continue;
+   const dist=distance(tr,d);
+   const limit=Math.max(38,Math.min(350,Math.max(tr.box[2],tr.box[3],d.bbox[2],d.bbox[3])*1.65));
+   if(dist<limit)matches.push({ti,di,cost:dist/limit+(1-overlaps(tr.box,d.bbox))*.3});
   }
-  if(best<0)continue;
-  const d=detections[best];assigned.add(best);
-  track.box=d.bbox.slice();track.lastSeen=now;track.hits++;
-  const center=d.bbox[0]+d.bbox[2]/2;
-  const {width}=fit(),trans=scaleFor(video,frame.clientWidth,frame.clientHeight);
-  const lineInVideo=(width*state.line-trans.offX)/trans.k;
-  const hysteresis=Math.max(9,trans.sw*.02);
-  let side=center<lineInVideo-hysteresis?-1:center>lineInVideo+hysteresis?1:0;
+ }
+ matches.sort((a,b)=>a.cost-b.cost);
+ const usedTracks=new Set(),usedDets=new Set();
+ for(const {ti,di} of matches){
+  if(usedTracks.has(ti)||usedDets.has(di))continue;
+  usedTracks.add(ti);usedDets.add(di);
+  const tr=state.tracks[ti],d=detections[di];
+  tr.box=d.bbox.slice();tr.hits++;tr.misses=0;tr.lastSeen=now;
+  const side=lineSide(tr.box);
   if(side!==0){
-   if(track.side!==0&&side!==track.side&&!track.counted&&track.hits>=2){track.counted=true;record(track.type)}
-   track.side=side;
+   if(tr.side!==0&&side!==tr.side&&!tr.counted&&tr.hits>=2&&state.countMode==="crossing"){
+    tr.counted=true;record(tr.type)
+   }
+   tr.side=side;
+  }
+  if(state.countMode==="appear"&&!tr.counted&&tr.hits>=2){
+   tr.counted=true;
+   if(newObjectShouldCount(tr,now))record(tr.type);
   }
  }
- for(let i=0;i<detections.length;i++){
-  if(assigned.has(i))continue;
-  const d=detections[i];
-  const t=scaleFor(video,frame.clientWidth,frame.clientHeight);
-  const center=d.bbox[0]+d.bbox[2]/2,line=(frame.clientWidth*state.line-t.offX)/t.k,hysteresis=Math.max(9,t.sw*.02);
-  state.tracks.push({id:state.nextId++,type:d.class,box:d.bbox.slice(),hits:1,lastSeen:now,side:center<line-hysteresis?-1:center>line+hysteresis?1:0,counted:false});
+ state.tracks.forEach((tr,i)=>{if(!usedTracks.has(i))tr.misses++});
+ for(let di=0;di<detections.length;di++){
+  if(usedDets.has(di))continue;
+  const d=detections[di];
+  state.tracks.push({id:state.nextId++,type:d.class,box:d.bbox.slice(),hits:1,misses:0,lastSeen:now,side:lineSide(d.bbox),counted:false});
  }
- state.tracks=state.tracks.filter(t=>now-t.lastSeen<1400);
+ // Por quadros (não milissegundos): iPhones lentos levam vários segundos para cada inferência.
+ state.tracks=state.tracks.filter(t=>t.misses<=7);
 }
 async function runLoop(token){
  while(state.running&&token===state.token){
   try{
    if(video.readyState>=2&&video.videoWidth){
-    let predictions=await state.model.detect(video,15,Number(.48));
+    const t0=performance.now();
+    const predictions=await state.model.detect(video,25,state.confidence);
     if(!state.running||token!==state.token)break;
-    const filtered=predictions.filter(p=>valid.has(p.class)&&p.score>=.48);
-    updateTracks(filtered);draw(state.tracks.filter(t=>performance.now()-t.lastSeen<600).map(t=>({box:t.box,type:t.type,counted:t.counted})));
+    const filtered=predictions.filter(p=>valid.has(p.class)&&p.score>=state.confidence);
+    state.predictions++;$("detectedNow").textContent=String(filtered.length);
+    const duration=Math.round(performance.now()-t0);
+    $("inference").textContent=duration+" ms/análise";
+    if(state.predictions===1)showStatus(filtered.length?"IA funcionando: "+filtered.length+" veículo(s) encontrado(s).":"IA funcionando. Nenhum veículo reconhecido neste quadro.");
+    updateTracks(filtered);
+    draw(state.tracks.filter(t=>t.misses<3).map(t=>({box:t.box,type:t.type,counted:t.counted})));
     state.lastDetect=performance.now();
    }
-  }catch(error){showStatus("Erro na detecção: "+error.message,true);badge("● ERRO");stopCamera();break}
-  await new Promise(r=>setTimeout(r,200));
+  }catch(error){
+   state.error="Detect: "+error.message;
+   stopCamera();badge("● ERRO");showStatus("Falha na IA: "+error.message+" Abra Diagnóstico.",true);break
+  }
+  await new Promise(r=>setTimeout(r,120));
  }
 }
 $("start").addEventListener("click",startCamera);
 $("stop").addEventListener("click",stopCamera);
 $("flip").addEventListener("click",()=>{state.face=state.face==="environment"?"user":"environment";stopCamera();startCamera()});
 $("line").addEventListener("input",e=>{state.line=Number(e.target.value)/100;$("lineValue").textContent=e.target.value+"%";draw(state.photoMode?[]:state.tracks.map(t=>({box:t.box,type:t.type,counted:t.counted})),state.photoMode?photo:video)});
+function resetTracking(){state.tracks=[];state.recent=[];state.frameIndex=0;}
+$("countMode").addEventListener("change",e=>{
+ state.countMode=e.target.value;resetTracking();
+ const crossing=state.countMode==="crossing";
+ $("lineOptions").classList.toggle("hidden",!crossing);
+ $("countExplanation").textContent=crossing?"Passagens pela linha verde":"Veículos novos reconhecidos na câmera";
+ $("guidance").textContent=crossing?"Para contar passagens, mantenha o celular parado e faça os carros atravessarem a linha verde.":"Modo fácil: cada carro reconhecido de forma estável conta uma vez. Enquadre bem e mantenha o celular parado.";
+ draw();
+});
+$("sensitivity").addEventListener("change",e=>{state.confidence=Number(e.target.value);resetTracking();showStatus("Sensibilidade atualizada.")});
+$("manual").addEventListener("click",()=>{record("car","manual");showStatus("Correção manual registrada: +1 carro.")});
+function updateDiagnostics(){
+ const dims=video.videoWidth&&video.videoHeight?video.videoWidth+"×"+video.videoHeight:"sem imagem";
+ $("diagnostic").textContent=[
+ "Versão: 2.1",
+ "Câmera: "+(state.cameraReady?"ativa":"inativa")+" ("+dims+")",
+ "IA: "+(state.model?"carregada":state.modelLoading?"carregando":"não carregada"),
+ "Motor: "+(window.tf?.getBackend?.()||"indisponível"),
+ "Análises processadas: "+state.predictions,
+ "Última análise: "+(state.lastDetect?Math.round((performance.now()-state.lastDetect)/1000)+"s atrás":"nenhuma"),
+ "Detecções no momento: "+$("detectedNow").textContent,
+ "Modo: "+state.countMode+"; confiança mínima: "+state.confidence,
+ "Navegador: "+navigator.userAgent,
+ "Último erro: "+(state.error||"nenhum")
+ ].join("\n")
+}
+$("check").addEventListener("click",updateDiagnostics);
 $("imageInput").addEventListener("change",async e=>{
  const file=e.target.files?.[0];if(!file)return;
  stopCamera();state.photoMode=true;video.hidden=true;photo.hidden=false;
@@ -212,7 +332,7 @@ $("imageInput").addEventListener("change",async e=>{
 });
 $("export").addEventListener("click",()=>{
  if(!state.events.length){showStatus("Não há passagens para exportar.");return}
- const rows=[["data_hora","categoria"],...state.events.map(e=>[e.time,labels[e.type]])];
+ const rows=[["data_hora","categoria","origem"],...state.events.map(e=>[e.time,labels[e.type],e.origin||"automatico"])];
  const content="\uFEFF"+rows.map(row=>row.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(";")).join("\r\n");
  const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8;"}));
  const a=document.createElement("a");a.href=url;a.download="autoscan-veiculos.csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
