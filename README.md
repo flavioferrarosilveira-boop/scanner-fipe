@@ -1,17 +1,42 @@
 # Scanner FIPE
 
-Aponte a câmera do iPhone para a rua e veja, em cima de cada carro, uma etiqueta com o **modelo**, o **preço de 0 km** e a **faixa de valor FIPE**, ao vivo.
+Aponte a câmera do iPhone para a rua e veja, em cima de cada carro, uma etiqueta com o **modelo**, o **valor FIPE** e o **preço de 0 km**, ao vivo, sem tirar foto.
 
-Há dois jeitos de reconhecer o modelo:
+App: https://flavioferrarosilveira-boop.github.io/scanner-fipe/
 
-| | Sem API (grátis) | Com servidor (opcional) |
-|---|---|---|
-| Quem reconhece | um modelo que **você treina** no Teachable Machine, rodando no próprio iPhone | o Claude, pela API da Anthropic |
-| Custo | zero | centavos por carro |
-| Reconhece | só os modelos que você treinar | quase qualquer carro |
-| Internet | só para abrir o app | a cada carro novo |
+Há três jeitos de reconhecer o modelo. O app usa o primeiro que estiver configurado:
 
-## Modo sem API (grátis)
+| | Gemini (recomendado) | Teachable Machine | Servidor com Claude |
+|---|---|---|---|
+| Custo | grátis (cota diária do Google) | grátis | pago por uso |
+| Reconhece | quase qualquer carro | só os modelos que você treinar | quase qualquer carro |
+| Preço | FIPE consultada na hora, qualquer modelo | tabela mensal de 30 modelos | FIPE consultada na hora |
+| Configuração | colar uma chave | treinar com fotos | Cloudflare + chave paga |
+
+## Jeito 1: Gemini, grátis (recomendado)
+
+```
+iPhone (GitHub Pages)
+câmera → detector de carros (no aparelho) → recorte de cada carro → Gemini (Google) → "Toyota Hilux SRV 2018"
+                                                                         ↓
+                                         API gratuita da FIPE (direto do celular) → valor FIPE e 0 km
+```
+
+1. Entre em https://aistudio.google.com com sua conta Google e toque em **Get API key → Create API key**. Copie a chave. Não pede cartão.
+2. Abra o app no **Safari** do iPhone e toque em **Compartilhar → Adicionar à Tela de Início**.
+3. Abra o app, toque em **Ligar câmera** e permita a câmera.
+4. Toque na engrenagem, cole a chave em **Chave do Gemini**, toque em **Testar** e depois em **Salvar**.
+
+Pronto: aponte para os carros. Cada carro novo é enviado **uma vez** ao Gemini. Em poucos segundos aparece a etiqueta com o modelo, o ano provável, o valor FIPE e o 0 km. Toque no carro para trocar o ano ou a versão.
+
+**Bom saber**
+- A cota gratuita do Gemini tem limite por minuto e por dia. Se passar, o app avisa no topo e espera.
+- No plano gratuito, o Google pode usar as imagens enviadas para melhorar os produtos dele.
+- A chave fica só no seu iPhone. Para mais segurança, em https://console.cloud.google.com/apis/credentials você pode restringir a chave ao site `flavioferrarosilveira-boop.github.io`.
+- A API gratuita da FIPE permite 500 consultas por dia por aparelho (umas 150 carros). O app guarda as respostas para economizar.
+- O ano é uma estimativa pela aparência. Confira sempre em https://veiculos.fipe.org.br antes de negociar.
+
+## Jeito 2: Teachable Machine, sem nenhuma API
 
 ```
 iPhone (GitHub Pages)
@@ -45,7 +70,7 @@ Sem modelo treinado, o app já **encontra e conta** os carros (o contador fica n
 
 1. Abra o app no **Safari** e toque em **Compartilhar → Adicionar à Tela de Início**.
 2. Toque em **Ligar câmera** e permita a câmera.
-3. Na engrenagem, cole o link do modelo em **Link do modelo**, toque em **Testar** e **Salvar**.
+3. Na engrenagem, abra **Treinar meu próprio reconhecedor**, cole o link em **Link do modelo**, toque em **Testar** e **Salvar**. Deixe a **Chave do Gemini** vazia: se ela estiver preenchida, o app usa o Gemini.
 
 Para não precisar colar o link, coloque-o em `config.js` (campo `modelo`). Ou baixe o modelo (*Export Model → Download*) e envie os três arquivos (`model.json`, `metadata.json`, `weights.bin`) para uma pasta `modelo/` no repositório.
 
@@ -67,7 +92,7 @@ Você não precisa treinar todos: comece pelos que mais vê na rua.
 
 ---
 
-## Modo com servidor (opcional, pago)
+## Jeito 3: servidor com Claude (pago)
 
 Se quiser que o app reconheça qualquer carro sem treinar nada, dá para ligar o servidor com o Claude. É pago por uso na API da Anthropic.
 
@@ -133,7 +158,9 @@ Na engrenagem, abra **Diagnóstico**. Ele mostra o tamanho da câmera, o detecto
 ## Estrutura
 ```
 index.html, app.js, tracker.js, style.css   app da câmera (GitHub Pages)
-local.js                                    reconhecimento sem API (Teachable Machine)
+gemini.js                                   reconhecimento com o Gemini
+fipe-client.js                              consulta FIPE direto do celular
+local.js                                    reconhecimento com Teachable Machine
 dados/carros.json                           lista de modelos e versão de referência
 dados/fipe.json                             preços FIPE (gerado pela ação mensal)
 scripts/atualizar-fipe.mjs                  script que gera dados/fipe.json

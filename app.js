@@ -1,7 +1,8 @@
 // Scanner FIPE: câmera ao vivo + detecção de carros no aparelho.
-// Dois jeitos de reconhecer o modelo:
-//  - sem API (padrão): modelo treinado no Teachable Machine rodando no iPhone + dados/fipe.json;
-//  - com servidor: Claude via Cloudflare Worker (opcional, pago por uso).
+// Jeitos de reconhecer o modelo (o primeiro configurado vale):
+//  - Gemini: chave gratuita do Google AI Studio; a FIPE é consultada direto do celular;
+//  - Teachable Machine: modelo treinado por você, rodando no iPhone + dados/fipe.json;
+//  - servidor: Claude via Cloudflare Worker (pago por uso).
 (function () {
   const $ = (id) => document.getElementById(id);
   const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
@@ -21,7 +22,11 @@
     token: store.get("sf.token", ""),
     fast: store.get("sf.fast", "0") === "1",
     modelo: (store.get("sf.modelo", CFG.modelo || "") || "").trim(),
+    gemini: (store.get("sf.gemini", "") || "").trim(),
   });
+  const mode = () => (settings().gemini ? "gemini" : LocalId.ready ? "local" : settings().server ? "server" : "none");
+  const GEMINI_PARALLEL = 2;   // o plano gratuito do Gemini aceita poucas consultas por minuto
+  let geminiModel = "";
   const LOCAL_EVERY_MS = 350;  // intervalo entre leituras do mesmo carro no modo sem API
   const NAO_TREINADO = 8;      // leituras sem resultado firme antes de dizer "modelo não treinado"
 
@@ -39,6 +44,12 @@
   // ---------- servidor ----------
   async function api(path, opts = {}) {
     const s = settings();
+    // Anos e preços: sem servidor, consulta a FIPE direto do celular.
+    if ((mode() !== "server") && /^\/(years|price)\?/.test(path)) {
+      const q = new URLSearchParams(path.split("?")[1]);
+      return path.startsWith("/years") ? FipeClient.years(q.get("marca"), q.get("modelo"))
+        : FipeClient.price({ marca: q.get("marca"), modelo: q.get("modelo"), ano: q.get("ano") });
+    }
     if (!s.server) throw new Error("Configure o endereço do servidor (ícone de engrenagem).");
     const r = await fetch(s.server + path, { ...opts, headers: { ...(opts.headers || {}), "x-app-token": s.token } });
     const data = await r.json().catch(() => ({}));
@@ -122,7 +133,7 @@
         for (const t of gone) if (t.state === "done") recent.push({ box: t.box, id: t.id, at: performance.now() });
         while (recent.length && performance.now() - recent[0].at > 3000) recent.shift();
         for (const t of tracker.tracks) { consider(t); if (t.hits >= MIN_HITS) diag.vistos.add(t.id); }
-        if (LocalId.ready) localPass();
+        if (mode() === "local") localPass();
         draw();
         diag.frames++; diag.erros = 0;
         diag.agora = tracker.visible().length;
@@ -153,9 +164,11 @@
         return;
       }
     }
-    if (LocalId.ready || !settings().server) return; // sem servidor: o modo sem API cuida
+    const m = mode();
+    if (m === "local" || m === "none") return; // o modo Teachable Machine cuida, ou não há reconhecedor
+    if (m === "gemini" && Gemini.paused) return;
     const big = t.box[2] / vw >= MIN_WIDTH;
-    const fresh = t.misses === 0 && t.hits >= MIN_HITS && big && inflight < MAX_PARALLEL;
+    const fresh = t.misses === 0 && t.hits >= MIN_HITS && big && inflight < (m === "gemini" ? GEMINI_PARALLEL : MAX_PARALLEL);
     if (t.state === "new" && fresh) identify(t);
     else if (t.state === "done" && fresh && t.tries < 2) {
       const r = results.get(t.id);
@@ -184,21 +197,31 @@
     const area = t.box[2] * t.box[3];
     try {
       const dataUrl = crop(t.box);
-      const r = await api("/identify", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ image: dataUrl.split(",")[1] }),
-      });
+      let r;
+      if (mode() === "gemini") {
+        const key = settings().gemini;
+        geminiModel = geminiModel || (await Gemini.pickModel(key));
+        const carro = await Gemini.identify(key, geminiModel, dataUrl.split(",")[1]);
+        r = { carro };
+        if (carro.carro) r.fipe = await FipeClient.lookup(carro).catch((e) => ({ erro: e.message }));
+      } else {
+        r = await api("/identify", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ image: dataUrl.split(",")[1] }),
+        });
+      }
       if (!r.carro || !r.carro.carro) { t.state = "notcar"; return; }
       const prev = results.get(t.id);
       if (!prev || r.carro.confianca >= prev.carro.confianca) {
-        results.set(t.id, { ...r, crop: dataUrl, at: performance.now(), area, key: t.id });
+        results.set(t.id, { ...r, crop: dataUrl, at: performance.now(), area, key: t.id, modo: mode() });
         addChip(t.id);
       }
       t.state = "done";
     } catch (e) {
-      t.state = "error"; t.error = e.message;
-      if (/servidor|senha/i.test(e.message)) toast(e.message);
+      t.state = e.limit ? "new" : "error"; t.error = e.message; t.tries = e.limit ? t.tries - 1 : t.tries;
+      diag.ultimoErro = e.message;
+      if (/servidor|senha|Gemini|FIPE/i.test(e.message)) toast(e.message);
     } finally { inflight--; }
   }
 
@@ -236,6 +259,7 @@
       else if (r && r.carro) {
         l1 = `${brandShort(r.carro.fabricante)} ${short(r.carro)} ${r.carro.ano_mais_provavel || ""}`.trim();
         l2 = r.fipe && r.fipe.valor ? `FIPE ${brl(r.fipe.valor)}` : r.fipe && r.fipe.erro ? "FIPE não encontrada" : "FIPE…";
+        if (r.fipe && "zero_km" in r.fipe) l3 = r.fipe.zero_km ? `0 km ${brl(r.fipe.zero_km)}` : "0 km: fora de linha";
       } else if (t.state === "pending") { l1 = "Identificando…"; }
       else if (t.state === "error") { l1 = "Erro — toque para tentar"; }
       else if (t.box[2] / video.videoWidth < MIN_WIDTH) { l1 = "Aproxime"; }
@@ -269,8 +293,8 @@
     const t = hits.sort((a, b) => a.box[2] * a.box[3] - b.box[2] * b.box[3])[0];
     if (!t) return;
     if (results.has(t.id)) openDetails(t.id);
-    else if (LocalId.ready || !settings().server) return;
-    else if (t.state === "error" || t.state === "new") { t.state = "new"; t.tries = 0; if (inflight < MAX_PARALLEL) identify(t); }
+    else if (mode() === "local" || mode() === "none") return;
+    else if (t.state === "error" || t.state === "new") { t.state = "new"; t.tries = 0; if (inflight < MAX_PARALLEL && !Gemini.paused) identify(t); }
   });
 
   // ---------- faixa de carros vistos ----------
@@ -293,7 +317,8 @@
       return;
     }
     b.querySelector("b").textContent = `${brandShort(r.carro.fabricante)} ${short(r.carro)}`;
-    b.querySelector("span").textContent = r.fipe && r.fipe.valor ? brl(r.fipe.valor) : "FIPE não encontrada";
+    b.querySelector("span").textContent = r.fipe && r.fipe.valor
+      ? `FIPE ${brl(r.fipe.valor)}${r.fipe.zero_km ? " · 0 km " + brl(r.fipe.zero_km) : ""}` : "FIPE não encontrada";
   }
 
   // ---------- detalhes ----------
@@ -363,6 +388,12 @@
       box.append(el("small", null, "Valor FIPE"), el("strong", null, "—"), el("small", null, f.erro || "Não encontrado"));
     }
     body.append(box);
+    if ("zero_km" in f) {
+      const zk = el("div", "fipe zero");
+      zk.append(el("small", null, "Preço de fábrica (0 km na FIPE, mesma versão)"), el("strong", null, f.zero_km ? brl(f.zero_km) : "Fora de linha"),
+        el("small", null, f.zero_km ? "Valor de tabela do carro novo" : "Esta versão não é mais vendida nova"));
+      body.append(zk);
+    }
 
     if (f.ids) {
       body.append(el("h3", null, "Ano"));
@@ -387,7 +418,7 @@
       }
     }
     if (c.alternativas && c.alternativas.length) {
-      body.append(el("p", "note", "O Claude também considerou: " + c.alternativas.map((a) => `${brandShort(a.fabricante)} ${a.modelo} ${a.versao_provavel || ""} (${Math.round((a.confianca || 0) * 100)}%)`.trim()).join("; ")));
+      body.append(el("p", "note", (r.modo === "gemini" ? "O Gemini também considerou: " : "O Claude também considerou: ") + c.alternativas.map((a) => `${brandShort(a.fabricante)} ${a.modelo} ${a.versao_provavel || ""} (${Math.round((a.confianca || 0) * 100)}%)`.trim()).join("; ")));
     }
     body.append(el("p", "note", "Confira sempre o valor no site oficial da FIPE antes de negociar."));
     $("sheet").showModal();
@@ -423,7 +454,7 @@
       `Detector: ${model ? detectorBase() : "não carregado"} (${diag.backend || "?"})`,
       `Quadros por segundo: ${diag.fps.toFixed(1)}`,
       `Carros na tela: ${diag.agora} · vistos: ${diag.vistos.size}`,
-      `Modelo de carros: ${LocalId.ready ? LocalId.labels.length + " classes" : "nenhum (só detecta e conta)"}`,
+      `Reconhecimento: ${{ gemini: "Gemini " + (geminiModel || "(modelo ainda não escolhido)"), local: "Teachable Machine, " + LocalId.labels.length + " classes", server: "servidor (Claude)", none: "nenhum (só detecta e conta)" }[mode()]}`,
       `Tabela FIPE: ${Object.keys(LocalId.prices.carros || {}).length} modelos`,
       `Último erro: ${diag.ultimoErro || "nenhum"}`,
     ].join("\n");
@@ -432,7 +463,7 @@
   function openSettings() {
     const s = settings();
     $("diag").textContent = diagText();
-    $("server").value = s.server; $("token").value = s.token; $("fast").checked = s.fast; $("modelo").value = s.modelo;
+    $("server").value = s.server; $("token").value = s.token; $("fast").checked = s.fast; $("gemini").value = s.gemini; $("modelo").value = s.modelo;
     $("setMsg").textContent = ""; $("setMsg").className = "msg";
     $("settings").showModal();
   }
@@ -446,6 +477,8 @@
     store.set("sf.server", $("server").value.trim());
     store.set("sf.token", $("token").value);
     store.set("sf.fast", $("fast").checked ? "1" : "0");
+    if ($("gemini").value.trim() !== settings().gemini) { geminiModel = ""; results.clear(); tracker = new Tracker(); }
+    store.set("sf.gemini", $("gemini").value.trim());
     const modeloChanged = $("modelo").value.trim() !== settings().modelo;
     store.set("sf.modelo", $("modelo").value.trim());
     if (modeloChanged && running) {
@@ -459,6 +492,17 @@
     const m = $("setMsg"), out = [];
     m.className = "msg"; m.textContent = "Testando…";
     let ok = true;
+    const gkey = $("gemini").value.trim();
+    if (gkey) {
+      try {
+        const m = await Gemini.pickModel(gkey);
+        out.push(`Gemini OK (${m}).`);
+        const b = await FipeClient.ping().catch(() => null);
+        out.push(b ? "FIPE OK." : "FIPE não respondeu.");
+      } catch (e) { ok = false; out.push(e.message === "Failed to fetch" ? "Não consegui acessar o Gemini." : e.message); }
+      m.className = "msg " + (ok ? "ok" : "err"); m.textContent = out.join(" ");
+      return;
+    }
     const modelo = $("modelo").value.trim() || "modelo/";
     try {
       const r = await fetch((modelo.endsWith("/") ? modelo : modelo + "/") + "metadata.json");
@@ -485,7 +529,7 @@
     return `${n} ${n === 1 ? "carro" : "carros"} na tela · ${v} ${v === 1 ? "visto" : "vistos"}`;
   };
   function updateNotice() {
-    const semModelo = !LocalId.ready && !settings().server;
+    const semModelo = mode() === "none";
     $("notice").classList.toggle("hidden", !semModelo || !running);
   }
   $("notice").addEventListener("click", openSettings);

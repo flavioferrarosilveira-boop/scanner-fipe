@@ -39,7 +39,7 @@
   <p id="introMsg" class="msg" role="status"></p>
 </section>
 
-<button id="notice" class="hidden" type="button">Nenhum modelo de carros carregado: o app só encontra e conta os carros. Para saber o modelo e o preço, treine no Teachable Machine e cole o link aqui.</button>
+<button id="notice" class="hidden" type="button">Sem reconhecedor: o app só encontra e conta os carros. Para ver modelo e preço, toque aqui e cole a sua chave gratuita do Gemini.</button>
 
 <div id="strip" class="hidden" aria-label="Carros identificados"></div>
 
@@ -51,10 +51,16 @@
 <dialog id="settings">
   <form id="setForm" method="dialog">
     <h2>Configurações</h2>
+    <label>Chave do Gemini (grátis)
+      <input id="gemini" type="password" autocomplete="off" placeholder="cole a chave do Google AI Studio">
+    </label>
+    <p class="hint">Reconhece qualquer carro. Crie a chave em aistudio.google.com → Get API key. Ela fica só neste aparelho.</p>
+    <details><summary>Treinar meu próprio reconhecedor (Teachable Machine)</summary>
     <label>Link do modelo (Teachable Machine)
       <input id="modelo" type="url" inputmode="url" autocomplete="off" placeholder="https://teachablemachine.withgoogle.com/models/...">
     </label>
     <p class="hint">Modo sem API, grátis. Deixe vazio se o modelo estiver na pasta modelo/ do site.</p>
+    </details>
     <details><summary>Servidor com Claude (opcional, pago)</summary>
     <label>Endereço do servidor
       <input id="server" type="url" inputmode="url" autocomplete="off" placeholder="https://scanner-fipe.seu-nome.workers.dev">
@@ -79,6 +85,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
 <script src="tracker.js"></script>
 <script src="local.js"></script>
+<script src="gemini.js"></script>
+<script type="module" src="fipe-client.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

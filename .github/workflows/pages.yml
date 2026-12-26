@@ -23,8 +23,9 @@ jobs:
       - name: Separar os arquivos do app
         run: |
           mkdir site
-          cp index.html app.js tracker.js local.js style.css config.js manifest.webmanifest icon.svg icon-180.png icon-512.png site/
+          cp index.html app.js tracker.js local.js gemini.js fipe-client.js style.css config.js manifest.webmanifest icon.svg icon-180.png icon-512.png site/
           cp -r dados site/
+          mkdir -p site/worker/src && cp worker/src/fipe.js site/worker/src/
           if [ -d modelo ]; then cp -r modelo site/; fi
           if [ -n "${{ vars.WORKER_URL }}" ]; then
             sed -i "s#server: \"\"#server: \"${{ vars.WORKER_URL }}\"#" site/config.js
